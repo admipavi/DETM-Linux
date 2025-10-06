@@ -1,0 +1,5 @@
+epoch,train_ppl,val_ppl,train_perplex,val_perplex,train_loss,val_loss,train_nll,val_nll,train_kl,lr
+100,,,,,,,,,30.0,0.005
+1,,4339.034,,,,,,,,0.005
+2,,4326.693,,,,,,,,0.005
+3,,,,,,,,,,0.005

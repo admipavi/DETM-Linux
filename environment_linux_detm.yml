@@ -1,0 +1,34 @@
+name: detm_env
+channels:
+  - pytorch
+  - nvidia            # only used for GPU variant (pytorch-cuda)
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - tqdm
+  - pyyaml
+  - gensim
+  - umap-learn
+  - hdbscan
+  # --- Choose ONE of the following blocks ---
+  # GPU (recommended if you have NVIDIA GPU + drivers):
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1  # requires NVIDIA driver >= 535
+  # CPU-only (if you have no GPU) -> comment the 4 lines above and uncomment the next 3:
+  # - pytorch
+  # - torchvision
+  # - torchaudio
+  # ------------------------------------------
+  - pip:
+      - sentence-transformers
+      - transformers
+      - rich

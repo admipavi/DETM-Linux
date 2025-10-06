@@ -1,0 +1,274 @@
+En este proyecto se utiliza un nuevo modelo, denominado DETM con la finalidad de
+evaluar de mejor manera la evolución de tópicos. 
+
+- Se analiza un dataset de producción científica de la PUCE
+- Se toma como base el ejemplo DETM del repositorio de Github y se replica para mis datos 
+
+activar entorno:
+cd ~/Escritorio/data_science/DETM-me
+conda activate ./detm_env
+
+
+# (opcional) limpia salidas viejas
+rm -rf results detm_data/min_df_* 2>/dev/null || true
+mkdir -p detm_data embeddings/acl results
+
+python correccion_data.py detm_data/docs_metadata.csv \
+  --title_col Title \
+  --text_col Abstract \
+  --time_col Year \
+  --lang spanish \
+  --min_df 10 \
+  --max_df 0.9
+
+CORRER MODELO
+python main.py --dataset custom \
+  --data_path detm_data/min_df_10 \
+  --emb_path embeddings/acl/skipgram_emb_300d.txt \
+  --min_df 10 --num_topics 12 --lr 0.0005 \
+  --epochs 200 --mode train --log_interval 1
+
+
+Modo evaluación (imprime en consola)
+# desde la raíz (DETM-me)
+python main.py \
+  --dataset acl \
+  --data_path detm_data \
+  --emb_path embeddings/acl/skipgram_emb_300d.txt \
+  --emb_size 300 \
+  --min_df 10 \
+  --num_topics 10 \
+  --mode eval \
+  --load_from results/detm_acl_K_10_Htheta_800_Optim_adam_Clip_2.0_ThetaAct_relu_Lr_0.0001_Bsz_200_RhoSize_300_L_3_minDF_10_trainEmbeddings_1
+
+
+corre archivo de barrido:
+
+mkdir -p scripts
+chmod +x scripts/sweep_k.sh
+./scripts/sweep_k.sh
+
+
+
+
+PASO 1:
+cd ~/Escritorio/data_science/DETM-me
+conda activate ./detm_env
+
+# (opcional) limpia salidas viejas
+rm -rf results detm_data/min_df_* 2>/dev/null || true
+mkdir -p detm_data embeddings/acl results
+
+
+PASO 2:REVISAMOS EL ARCHIVO DE LOS DATOS
+detm_data/docs_metadata.csv
+
+PASO3: GENERACIÓN DE STOPWORDS
+
+python make_stops.py
+
+PASO 4:GENERACIÓN DE INSUMOS
+python correccion_data.py detm_data/docs_metadata.csv \
+  --title_col Title \
+  --text_col Abstract \
+  --time_col Year \
+  --lang spanish \
+  --min_df 10 \
+  --max_df 0.3  #09
+    
+  
+  script_limpieza.py  
+  python script_limpieza.py --csv detm_data/docs_metadata.csv --min_df 10
+  
+  
+  python script_limpieza.py  detm_data/docs_metadata.csv \
+  --title_col Title \
+  --text_col Abstract \
+  --time_col Year \
+  --lang spanish \
+  --min_df 10 \
+  --max_df 0.9
+  
+  
+PASO:5 EMBEDDINGS
+
+  python script_embeddings.py --csv detm_data/docs_metadata.csv --title_col Title --text_col Abstract --out_txt embeddings/acl/custom_emb_300d.txt --dim 300 --window 10 --min_count 5 --epochs 10 --sg 1 --keep_accents --vocab_pkl detm_data/min_df_10/vocab.pkl --rho_out embeddings/acl/custom_rho_300d.npy --stops preprocess/stop_all.txt
+
+PASO:6  Ejecución y busqueda del mejor K
+
+comando para la ejecución del archivo k.sh:
+chmod +x sweep_k.sh
+bash sweep_k.sh
+
+  
+PASO 7: GENERACIÓN DE GRÁFICA
+  MPLBACKEND=Agg \
+python plot_word_evolution_dinamic.py \
+  --results_dir results/sweep_20250929_154730/K10_trEmb0_s13 \
+  --data_dir detm_data \
+  --min_df 10 \
+  --top_n 8 \
+  --cols 5
+
+  Es importante colocar la carpeta donde se encuentra el archivo no poner toda la ruta 
+python plot_word_evolution_dinamic.py \
+  --results_dir results/sweep_20251001_105445/K10_trEmb0_s42 \
+  --data_dir detm_data \
+  --min_df 10 --top_n 8 --cols 5
+
+  
+  sweep_20251001_121135
+  PASO 8: ENTRENAMIENTO
+  
+  python main.py \
+  --dataset acl \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 \
+  --mode eval \
+  --load_from results/select_K/K30_trEmb1/detm_acl_K_30_*_last \
+  --save_path results/select_K/K30_trEmb1
+
+  ENTRENAMIENTO:Entrena con embeddings ajustables, KL warm-up y τ:
+  
+  python main.py \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --train_embeddings 1 \
+  --kl_warmup 30 \
+  --t_hidden_size 800 --rho_size 300 \
+  --mode train --save_path results/select_K/K30_trEmb1_tau085
+
+  
+    Evalúa (PPL + coherencia/diversidad):
+  python main.py --mode eval --load_from results/select_K/K30_trEmb1_tau085/*_last \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --save_path results/select_K/K30_trEmb1_tau085
+  
+  
+  python main.py \
+  --mode eval \
+  --load_from results/select_K/K30_trEmb1_tau085/*_last \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 \
+  --save_path results/select_K/K30_trEmb1_tau085
+
+
+  __________________________________________________________________________________________
+  
+  mkdir -p results/logs
+
+# ENTRENAMIENTO
+python main.py \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --train_embeddings 1 \
+  --kl_warmup 30 \
+  --t_hidden_size 800 --rho_size 300 \
+  --mode train --save_path results/select_K/K30_trEmb1_tau085 \
+  2>&1 | tee -a results/logs/train_$(date +%Y%m%d_%H%M%S).log
+
+# EVALUACIÓN
+python main.py --mode eval --load_from results/select_K/K30_trEmb1_tau085/*_last \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --save_path results/select_K/K30_trEmb1_tau085 \
+  2>&1 | tee -a results/logs/eval_$(date +%Y%m%d_%H%M%S).log
+  
+  
+  =====================Posibles ajustes===============================
+  
+  mkdir -p results/logs
+
+# ENTRENAMIENTO
+stdbuf -oL -eL python main.py \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --train_embeddings 1 \
+  --kl_warmup 30 --softmax_tau 0.85 \
+  --t_hidden_size 800 --rho_size 300 \
+  --mode train --save_path results/select_K/K30_trEmb1_tau085 \
+  2>&1 | tee -a results/logs/train_$(date +%Y%m%d_%H%M%S).log
+
+# EVALUACIÓN
+stdbuf -oL -eL python main.py --mode eval --load_from results/select_K/K30_trEmb1_tau085/*_last \
+  --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy --emb_size 300 \
+  --num_topics 30 --save_path results/select_K/K30_trEmb1_tau085 \
+  2>&1 | tee -a results/logs/eval_$(date +%Y%m%d_%H%M%S).log
+
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  # 1) Instala spaCy + modelos (una vez por entorno)
+python -m pip install -U spacy
+python -m spacy download es_core_news_md
+python -m spacy download en_core_web_md
+python -m spacy download pt_core_news_md
+# (opcional) detección de idioma
+python -m pip install fasttext   # descarga lid.176.bin desde la doc
+
+# 2) Regenera stoplists (añadiste editoriales/“académicas”)
+python make_stops.py
+
+# 3) Reprocesa insumos con script_limpieza.py (ya modificado)
+python script_limpieza.py --csv detm_data/docs_metadata.csv --min_df 10
+
+# 4) (opcional) re-entrena embeddings in-domain con el vocab nuevo
+python script_embeddings.py --csv detm_data/docs_metadata.csv \
+  --vocab_pkl detm_data/min_df_10/vocab.pkl \
+  --out_txt embeddings/acl/custom_emb_300d.txt \
+  --rho_out embeddings/acl/custom_rho_300d.npy
+
+# 5) Entrena DETM con los nuevos insumos
+python main.py --data_path detm_data --min_df 10 \
+  --emb_path embeddings/acl/custom_rho_300d.npy \
+  --emb_size 300 --rho_size 300 --num_topics 30 \
+  --t_hidden_size 800 --batch_size 1000 --train_embeddings 1 \
+  --save_path results/clean_k30_trEmb1
+
+  
+  
+  
+  
+  # ejemplo (ajusta rutas)
+python eval_detm_min.py \
+  --run_dir embeddings/acl/custom_emb_300d.txt\
+  --vocab_pkl detm_data/min_df_10/vocab.pkl \
+  --texts_npz detm_data/min_df_10/texts_va.npz \
+  --bows_va   detm_data/min_df_10/bow_va.npz
+
+ 
+  python limpieza_unificada.py \
+  --csv detm_data/docs_metadata.csv \
+  --title_col Title --text_col Abstract --time_col Year \
+  --data_root detm_data --min_df 10 --max_df 0.5 \
+  --default_lang es \
+  --stops preprocess/stop_all.txt \
+  --stops_extra preprocess/stop_custom.txt \
+  --phr_min_count 10 --phr_threshold 10.0 \
+  --val_ratio 0.10 --test_ratio 0.10 --seed 21 \
+  --years_last 0 \
+  --dtm_index_base 0
+  
+  python main.py \
+  --data_path detm_data/min_df_10 \
+  --save_path results/sweep_20251001_153122\
+  --num_topics 20 --batch_size 256 \
+  --lr 0.005 --warmup_epochs 5 \
+  --rho_size 300 --emb_size 300 \
+  --train_embeddings 1 \
+  --seed 42
+
+

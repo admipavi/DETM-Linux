@@ -1,0 +1,906 @@
+Getting vocabulary ...
+[info] usando data_dir = detm_data/min_df_10
+Getting training data ...
+Getting validation data ...
+Getting testing data ...
+[info] num_times fijado a 5 (max time global + 1)
+idx: 0/3
+idx: 0/1
+idx: 0/1
+idx: 0/1
+idx: 0/1
+Getting embeddings ...
+[emb] Cargado ρ alineado .npy: shape=(4355, 300) (cobertura 100%)
+
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Training a Dynamic Embedded Topic Model on ACL with the following settings: Namespace(dataset='acl', data_path='detm_data', emb_path='embeddings/acl/custom_aligned_300d.npy', save_path='results/grid_k20_20250924_162322', batch_size=1000, min_df=10, num_topics=20, rho_size=300, emb_size=300, t_hidden_size=800, theta_act='relu', train_embeddings=0, eta_nlayers=3, eta_hidden_size=200, delta=0.005, lr=0.005, lr_factor=4.0, epochs=100, mode='eval', optimizer='adam', seed=2019, enc_drop=0.0, eta_dropout=0.0, clip=0.0, nonmono=10, wdecay=1.2e-06, anneal_lr=0, bow_norm=1, num_words=20, log_interval=10, visualize_every=1, eval_batch_size=1000, load_from='results/grid_k20_20250924_162322/detm_acl_K_20_Htheta_800_Optim_adam_Clip_0.0_ThetaAct_relu_Lr_0.005_Bsz_1000_RhoSize_300_L_3_minDF_10_trainEmbeddings_0', tc=0, patience=10, min_improve=0.0001, kl_warmup=30, vocab_size=4355, num_docs_train=2564, num_docs_valid=152, num_docs_test=301, num_docs_test_1=301, num_docs_test_2=301, num_times=5, embeddings_dim=(4355, 300))
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Loading checkpoint from results/grid_k20_20250924_162322/detm_acl_K_20_Htheta_800_Optim_adam_Clip_0.0_ThetaAct_relu_Lr_0.005_Bsz_1000_RhoSize_300_L_3_minDF_10_trainEmbeddings_0
+
+DETM architecture: DETM(
+  (theta_act): ReLU()
+  (t_drop): Dropout(p=0.0, inplace=False)
+  (q_theta): Sequential(
+    (0): Linear(in_features=4375, out_features=800, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=800, out_features=800, bias=True)
+    (3): ReLU()
+  )
+  (mu_q_theta): Linear(in_features=800, out_features=20, bias=True)
+  (logsigma_q_theta): Linear(in_features=800, out_features=20, bias=True)
+  (q_eta_map): Linear(in_features=4355, out_features=200, bias=True)
+  (q_eta): LSTM(200, 200, num_layers=3)
+  (mu_q_eta): Linear(in_features=220, out_features=20, bias=True)
+  (logsigma_q_eta): Linear(in_features=220, out_features=20, bias=True)
+)
+saving alpha...
+computing validation perplexity...
+****************************************************************************************************
+VAL PPL: 4326.693
+****************************************************************************************************
+computing test perplexity...
+****************************************************************************************************
+TEST Doc Completion PPL: 4329.418
+****************************************************************************************************
+computing topic coherence and topic diversity...
+beta:  torch.Size([20, 5, 4355])
+
+
+####################################################################################################
+Get topic diversity...
+Topic Diversity is: 0.89
+
+
+Get topic coherence...
+D:  2564
+k: 0/20
+k: 1/20
+k: 2/20
+k: 3/20
+k: 4/20
+k: 5/20
+k: 6/20
+k: 7/20
+k: 8/20
+k: 9/20
+k: 10/20
+k: 11/20
+k: 12/20
+k: 13/20
+k: 14/20
+k: 15/20
+k: 16/20
+k: 17/20
+k: 18/20
+k: 19/20
+counter:  55
+num topics:  20
+Topic Coherence is: [-27.928942085660726, -4.2930421565124, -34.924652993835636, -7.2290263546148195, -19.906556667126814, -1.878156825102878, -7.891538158302357, -14.762578623743913, -10.50640143059125, -9.40275514728509, -22.088230021197212, -7.5214768520866, -12.594597437534816, 0.3818672847623905, -14.506956654758067, -18.264862426028397, -16.52364213950502, -22.66974244715784, -25.2374505356088, -19.434857529116243]
+D:  2564
+k: 0/20
+k: 1/20
+k: 2/20
+k: 3/20
+k: 4/20
+k: 5/20
+k: 6/20
+k: 7/20
+k: 8/20
+k: 9/20
+k: 10/20
+k: 11/20
+k: 12/20
+k: 13/20
+k: 14/20
+k: 15/20
+k: 16/20
+k: 17/20
+k: 18/20
+k: 19/20
+counter:  55
+num topics:  20
+Topic Coherence is: [-8.442703379648066, -27.229927872713745, -17.485971722551596, -9.040850483192509, -15.317486813698915, -13.969986935383147, -12.43737470205243, -10.997112635798596, 3.154180631734949, -2.2506845819700345, -29.45839520700278, -10.45088114000276, -6.495302684950122, -2.2219340532732357, 2.2753337456759883, -21.150510790254632, -12.476929467275829, 1.4177579065160464, -7.579208035008413, -13.719810759282373]
+D:  2564
+k: 0/20
+k: 1/20
+k: 2/20
+k: 3/20
+k: 4/20
+k: 5/20
+k: 6/20
+k: 7/20
+k: 8/20
+k: 9/20
+k: 10/20
+k: 11/20
+k: 12/20
+k: 13/20
+k: 14/20
+k: 15/20
+k: 16/20
+k: 17/20
+k: 18/20
+k: 19/20
+counter:  55
+num topics:  20
+Topic Coherence is: [-16.291898810442614, -5.839773124267316, -16.24373953111383, -13.725142875184785, -14.031557893722246, -9.850033472012946, -4.3674375609833165, -17.72801310147817, 2.590467284361213, -19.42187658943874, -20.74700505667981, -10.2860212359659, -3.111709198387786, -18.578723307300468, -37.6352555600421, -13.05756496508417, -1.4341693846040227, -3.71471611429969, -20.316814698967896, -19.283616085036783]
+D:  2564
+k: 0/20
+k: 1/20
+k: 2/20
+k: 3/20
+k: 4/20
+k: 5/20
+k: 6/20
+k: 7/20
+k: 8/20
+k: 9/20
+k: 10/20
+k: 11/20
+k: 12/20
+k: 13/20
+k: 14/20
+k: 15/20
+k: 16/20
+k: 17/20
+k: 18/20
+k: 19/20
+counter:  55
+num topics:  20
+Topic Coherence is: [-20.800360120058272, -13.580241844489562, -17.65122814803883, -10.046460569598876, -5.042715951406267, -29.304283964207986, -16.282941815799376, 0.40166396018344974, -17.322054217257918, -14.750369946616711, -8.365286858732656, -9.34101755993325, -23.041540617207083, -22.96829404979178, -29.347006727241208, -16.55490922363196, -9.765064961060055, -11.285553048861944, -7.756150004282077, -11.33059638296876]
+D:  2564
+k: 0/20
+k: 1/20
+k: 2/20
+k: 3/20
+k: 4/20
+k: 5/20
+k: 6/20
+k: 7/20
+k: 8/20
+k: 9/20
+k: 10/20
+k: 11/20
+k: 12/20
+k: 13/20
+k: 14/20
+k: 15/20
+k: 16/20
+k: 17/20
+k: 18/20
+k: 19/20
+counter:  55
+num topics:  20
+Topic Coherence is: [-7.954671475429344, -26.993735622102264, -2.4708898409269846, -13.844670039079885, 2.464263828321161, -7.901521245677049, -8.234858297781761, -7.661323331522692, -30.24573988218824, -16.730753770093845, -14.469948780989965, -12.829063237370082, -6.58000635539071, -1.2600232276219898, -10.29959068267828, -22.88660106671123, -13.10324893957371, -9.586360252493098, -10.030628374383811, -14.832835617947202]
+TC_all:  [[-27.928942085660726, -4.2930421565124, -34.924652993835636, -7.2290263546148195, -19.906556667126814, -1.878156825102878, -7.891538158302357, -14.762578623743913, -10.50640143059125, -9.40275514728509, -22.088230021197212, -7.5214768520866, -12.594597437534816, 0.3818672847623905, -14.506956654758067, -18.264862426028397, -16.52364213950502, -22.66974244715784, -25.2374505356088, -19.434857529116243], [-8.442703379648066, -27.229927872713745, -17.485971722551596, -9.040850483192509, -15.317486813698915, -13.969986935383147, -12.43737470205243, -10.997112635798596, 3.154180631734949, -2.2506845819700345, -29.45839520700278, -10.45088114000276, -6.495302684950122, -2.2219340532732357, 2.2753337456759883, -21.150510790254632, -12.476929467275829, 1.4177579065160464, -7.579208035008413, -13.719810759282373], [-16.291898810442614, -5.839773124267316, -16.24373953111383, -13.725142875184785, -14.031557893722246, -9.850033472012946, -4.3674375609833165, -17.72801310147817, 2.590467284361213, -19.42187658943874, -20.74700505667981, -10.2860212359659, -3.111709198387786, -18.578723307300468, -37.6352555600421, -13.05756496508417, -1.4341693846040227, -3.71471611429969, -20.316814698967896, -19.283616085036783], [-20.800360120058272, -13.580241844489562, -17.65122814803883, -10.046460569598876, -5.042715951406267, -29.304283964207986, -16.282941815799376, 0.40166396018344974, -17.322054217257918, -14.750369946616711, -8.365286858732656, -9.34101755993325, -23.041540617207083, -22.96829404979178, -29.347006727241208, -16.55490922363196, -9.765064961060055, -11.285553048861944, -7.756150004282077, -11.33059638296876], [-7.954671475429344, -26.993735622102264, -2.4708898409269846, -13.844670039079885, 2.464263828321161, -7.901521245677049, -8.234858297781761, -7.661323331522692, -30.24573988218824, -16.730753770093845, -14.469948780989965, -12.829063237370082, -6.58000635539071, -1.2600232276219898, -10.29959068267828, -22.88660106671123, -13.10324893957371, -9.586360252493098, -10.030628374383811, -14.832835617947202]]
+
+
+Get topic quality...
+Topic Quality is: -11.603131297747444
+####################################################################################################
+visualizing topics and embeddings...
+beta:  torch.Size([20, 5, 4355])
+
+####################################################################################################
+Visualize topics...
+Topic 0 .. Time: 0 ===> ['zone', 'diversity', 'loja', 'unit', 'professionals', 'geographic', 'convenience', 'youth', 'presented', 'disabilities']
+Visualize word embeddings ...
+word: zone .. neighbors: ['slope', 'montane', 'oriented', 'ecologically', 'reserve', 'corresponds', 'preference', 'endemism', 'businesses', 'became', 'mountain', 'assets', 'exchange', 'discipline', 'economy', 'temperate', 'historic', 'manner', 'iberica', 'customers']
+word: diversity .. neighbors: ['invasion', 'richness', 'structuring', 'heterogeneity', 'abundances', 'speciose', 'disturbance', 'endemism', 'turnover', 'beta', 'anurans', 'assemblages', 'genetic', 'biodiversity', 'biogeographic', 'cryptic', 'diversification', 'hotspot', 'mammal', 'east']
+word: loja .. neighbors: ['rural', 'province', 'triatomine', 'ecuadoriensis', 'youth', 'participatory', 'chagas', 'oro', 'sylvatic', 'triatomines', 'houses', 'bugs', 'thematic', 'insecticide', 'february', 'hemiptera', 'infestation', 'interview', 'neglected', 'guayas']
+word: unit .. neighbors: ['admitted', 'intensive', 'discrete', 'attended', 'arterial', 'hospital', 'participant', 'house', 'correlational', 'interviewed', 'transversal', 'units', 'probabilistic', 'medicas', 'nursing', 'infected', 'venous', 'dedicated', 'cubic', 'benefited']
+word: professionals .. neighbors: ['nursing', 'doctors', 'motivate', 'perceive', 'staff', 'feelings', 'experts', 'professional', 'physicians', 'profession', 'interviewed', 'servicio', 'taught', 'careers', 'emergency', 'providers', 'teachers', 'caregivers', 'circumstances', 'governmental']
+word: geographic .. neighbors: ['maps', 'distributions', 'mtdna', 'neotropics', 'geographical', 'synonyms', 'taxonomically', 'widespread', 'morphometric', 'sympatric', 'putative', 'continental', 'junior', 'snakes', 'appeared', 'incomplete', 'iucn', 'skull', 'subset', 'unnamed']
+word: convenience .. neighbors: ['probabilistic', 'participated', 'uruguay', 'paraguay', 'saturation', 'colaizzi', 'collect', 'interview', 'sampling', 'interviews', 'participant', 'likert', 'stratified', 'salvador', 'crisp', 'interviewed', 'correlational', 'guatemala', 'scielo', 'postgraduate']
+word: youth .. neighbors: ['prevention', 'pathway', 'participatory', 'desire', 'loja', 'chagas', 'insecticide', 'directed', 'regard', 'oriented', 'triatomine', 'causative', 'bugs', 'norms', 'ecuadorians', 'message', 'infestation', 'messages', 'rural', 'neglected']
+word: presented .. neighbors: ['formula', 'tables', 'extensions', 'interesting', 'simpson', 'graphs', 'yields', 'finite', 'generalized', 'topology', 'specified', 'completed', 'zero', 'valued', 'auxiliary', 'anatomy', 'differentiable', 'details', 'lowest', 'symmetry']
+word: disabilities .. neighbors: ['intellectual', 'persons', 'iplus', 'wcag', 'games', 'people', 'usability', 'labor', 'personalized', 'users', 'motivate', 'inclusive', 'accessibility', 'foundation', 'principle', 'ease', 'par', 'universal', 'fostering', 'serious']
+Topic 0 .. Time: 2 ===> ['updated', 'classification', 'resource', 'knowledge', 'genome', 'adoption', 'evolution', 'explored', 'en', 'los']
+Visualize word embeddings ...
+word: updated .. neighbors: ['lacks', 'synonyms', 'name', 'call', 'illustrations', 'specimen', 'speciose', 'recommend', 'undescribed', 'synonym', 'anticancer', 'junior', 'rubus', 'descriptions', 'vertebrate', 'magnolia', 'morphologically', 'osteology', 'update', 'description']
+word: classification .. neighbors: ['classifier', 'algorithms', 'neural', 'convolutional', 'cough', 'svm', 'audio', 'trained', 'python', 'educators', 'crisp', 'revision', 'automatic', 'programming', 'customer', 'classify', 'manner', 'engine', 'recognize', 'feature']
+word: resource .. neighbors: ['settings', 'commit', 'guiding', 'interested', 'app', 'emphasizing', 'too', 'tailored', 'customer', 'allocation', 'mobile', 'integrates', 'prone', 'contextual', 'prioritizing', 'roles', 'diabetes', 'job', 'acts', 'plans']
+word: knowledge .. neighbors: ['handling', 'attitudes', 'practices', 'fill', 'postgraduate', 'engagement', 'modifying', 'strengthen', 'learn', 'motivation', 'youth', 'recognizing', 'prompt', 'competencies', 'create', 'trust', 'responded', 'managing', 'little', 'informed']
+word: genome .. neighbors: ['locus', 'genomic', 'typing', 'hundreds', 'genomes', 'polymerase', 'sequencing', 'polymorphism', 'recombination', 'sequence', 'relatedness', 'clonal', 'phylogenomic', 'clock', 'phenotypes', 'genes', 'sequences', 'signatures', 'pcr', 'sequenced']
+word: adoption .. neighbors: ['preventive', 'disparity', 'governance', 'distancing', 'privacy', 'weaknesses', 'empowerment', 'acts', 'trust', 'highlighted', 'driving', 'ethical', 'transparency', 'icts', 'brought', 'participation', 'administrative', 'poses', 'government', 'frameworks']
+word: evolution .. neighbors: ['boundaries', 'spatio', 'ecology', 'geography', 'drive', 'pliocene', 'implications', 'shaping', 'pleistocene', 'genetics', 'british', 'outstanding', 'john', 'underlying', 'overlap', 'dispersals', 'biogeography', 'francis', 'allopatric', 'diversification']
+word: explored .. neighbors: ['theories', 'usa', 'hypothesized', 'dramatic', 'drama', 'speaking', 'globally', 'aesthetic', 'why', 'schemes', 'predicts', 'offered', 'spanning', 'earth', 'megadiverse', 'ecuadorians', 'carefully', 'threats', 'examine', 'mediating']
+word: en .. neighbors: ['la', 'con', 'para', 'un', 'licencia', 'las', 'bajo', 'de', 'este', 'fundine', 'introduction', 'el', 'los', 'com', 'neurologica', 'servicio', 'difusion', 'del', 'facultad', 'publicaciones']
+word: los .. neighbors: ['autores', 'de', 'licencia', 'este', 'domingo', 'sistemas', 'facultad', 'santo', 'en', 'con', 'bajo', 'la', 'fundine', 'las', 'servicio', 'para', 'un', 'campus', 'ciencias', 'publicaciones']
+Topic 0 .. Time: 4 ===> ['found', 'machine', 'way', 'higher', 'extract', 'communication', 'activity', 'cov', 'sars', 'techniques']
+Visualize word embeddings ...
+word: found .. neighbors: ['consistently', 'assessed', 'appeared', 'predominated', 'belonged', 'predominant', 'differed', 'detected', 'consumed', 'surveyed', 'abundance', 'thirteen', 'comprised', 'remained', 'prevalent', 'correlated', 'puerto', 'pond', 'statistically', 'described']
+word: machine .. neighbors: ['learning', 'algorithms', 'classifier', 'crisp', 'applies', 'deep', 'customer', 'python', 'neural', 'svm', 'convolutional', 'retention', 'sign', 'artificial', 'prediction', 'algorithm', 'twitter', 'predictive', 'mathematics', 'intelligence']
+word: way .. neighbors: ['think', 'desirable', 'opened', 'philosophy', 'everything', 'transcendental', 'popular', 'profession', 'said', 'demands', 'gave', 'accomplish', 'enrich', 'adapting', 'perceive', 'feel', 'advance', 'message', 'screen', 'creation']
+word: higher .. neighbors: ['lower', 'physically', 'forced', 'shorter', 'greater', 'suffer', 'than', 'smaller', 'predominance', 'odds', 'except', 'similarly', 'education', 'older', 'girls', 'resilience', 'reductions', 'elevations', 'elevated', 'decreases']
+word: extract .. neighbors: ['aqueous', 'gallic', 'peel', 'antioxidants', 'pulse', 'antioxidant', 'solanum', 'nanoparticles', 'uplc', 'nh', 'cyclic', 'voltammetry', 'optimized', 'agnps', 'matrices', 'microbiological', 'phytochemical', 'hplc', 'prepared', 'phenolic']
+word: communication .. neighbors: ['ict', 'twitter', 'answer', 'governmental', 'channels', 'comprehension', 'technologies', 'socialization', 'secure', 'transparency', 'intercultural', 'websites', 'utilize', 'sign', 'normative', 'brought', 'functionalities', 'messages', 'enrich', 'empowerment']
+word: activity .. neighbors: ['antioxidant', 'anticancer', 'mic', 'antifungal', 'albicans', 'docking', 'staphylococcus', 'closer', 'aureus', 'inhibitory', 'nocturnal', 'displayed', 'nh', 'lesser', 'oxidant', 'promise', 'chemically', 'sedentary', 'escherichia', 'diurnal']
+word: cov .. neighbors: ['sars', 'coronavirus', 'viral', 'viruses', 'outbreak', 'virus', 'infect', 'causative', 'acute', 'infectious', 'antiviral', 'infection', 'declared', 'managed', 'vivo', 'respiratory', 'inflammation', 'syndrome', 'epidemiology', 'lung']
+word: sars .. neighbors: ['cov', 'coronavirus', 'viral', 'outbreak', 'viruses', 'virus', 'causative', 'infect', 'acute', 'managed', 'respiratory', 'infectious', 'infection', 'antiviral', 'syndrome', 'inflammation', 'declared', 'epidemiology', 'lung', 'igg']
+word: techniques .. neighbors: ['rasmussen', 'crisp', 'specialization', 'scrum', 'consists', 'machine', 'triangulation', 'spectroscopy', 'modulation', 'enabling', 'disadvantages', 'automate', 'dispersive', 'utilize', 'transform', 'fourier', 'fast', 'categorical', 'iterative', 'traveling']
+Topic 1 .. Time: 0 ===> ['novel', 'presented', 'kichwa', 'communities', 'amazon', 'knowledge', 'interviews', 'functioning', 'support', 'source']
+Visualize word embeddings ...
+word: novel .. neighbors: ['computational', 'examples', 'targeted', 'singular', 'quantum', 'rational', 'riemann', 'naturally', 'intends', 'calculus', 'bright', 'utilize', 'kernel', 'combine', 'generalize', 'proteins', 'candidates', 'insight', 'innate', 'offering']
+word: presented .. neighbors: ['formula', 'tables', 'extensions', 'interesting', 'simpson', 'graphs', 'yields', 'finite', 'generalized', 'topology', 'specified', 'completed', 'zero', 'valued', 'auxiliary', 'anatomy', 'differentiable', 'details', 'lowest', 'symmetry']
+word: kichwa .. neighbors: ['indigenous', 'heads', 'coexist', 'highlands', 'compares', 'medicinal', 'amazon', 'emphasized', 'households', 'workshops', 'postgraduate', 'actors', 'ethnic', 'graphic', 'urbanization', 'peoples', 'chimborazo', 'brings', 'circumstances', 'collaborative']
+word: communities .. neighbors: ['tropical', 'mammal', 'rural', 'assemblages', 'loja', 'coexistence', 'dominated', 'structuring', 'tropics', 'visits', 'visited', 'rainforest', 'shifting', 'abundances', 'youth', 'chimborazo', 'seasonally', 'community', 'insecticide', 'drivers']
+word: amazon .. neighbors: ['kichwa', 'rainforest', 'basin', 'morona', 'biodiverse', 'highlands', 'foothills', 'endemism', 'lowlands', 'fungus', 'fruits', 'east', 'assemblage', 'western', 'orellana', 'rhodnius', 'pliocene', 'oro', 'var', 'guiana']
+word: knowledge .. neighbors: ['handling', 'attitudes', 'practices', 'fill', 'postgraduate', 'engagement', 'modifying', 'strengthen', 'learn', 'motivation', 'youth', 'recognizing', 'prompt', 'competencies', 'create', 'trust', 'responded', 'managing', 'little', 'informed']
+word: interviews .. neighbors: ['interview', 'participant', 'convenience', 'colaizzi', 'complemented', 'qualitative', 'surveys', 'heads', 'semi', 'likert', 'interviewed', 'thematic', 'probabilistic', 'sequential', 'scielo', 'separately', 'structured', 'ended', 'coding', 'administered']
+word: functioning .. neighbors: ['family', 'ecosystem', 'deficit', 'cognition', 'frontal', 'deterioration', 'initiative', 'mental', 'trigger', 'supervision', 'flexibility', 'arises', 'memory', 'dysfunction', 'psychological', 'drawn', 'coexistence', 'feelings', 'working', 'regulating']
+word: support .. neighbors: ['referral', 'mobile', 'manner', 'incorporate', 'supports', 'supported', 'makers', 'tailored', 'integrate', 'affective', 'hypothesis', 'prevent', 'facilitate', 'insight', 'decision', 'yielded', 'strongly', 'designing', 'universal', 'cndor']
+word: source .. neighbors: ['option', 'original', 'acids', 'sources', 'carotenoids', 'nut', 'any', 'nutrient', 'fossil', 'publication', 'complexes', 'harnessing', 'provided', 'carotenoid', 'medium', 'renewable', 'footprint', 'sylvatic', 'seeds', 'triatomines']
+Topic 1 .. Time: 2 ===> ['hand', 'confidence', 'lesions', 'detection', 'day', 'authors', 'activity', 'total', 'third', 'other']
+Visualize word embeddings ...
+word: hand .. neighbors: ['other', 'shortcomings', 'helps', 'automate', 'dialogue', 'tends', 'offline', 'vision', 'acceptable', 'scope', 'chosen', 'turn', 'novelty', 'brings', 'benefited', 'concept', 'employment', 'originality', 'differed', 'normative']
+word: confidence .. neighbors: ['interval', 'odds', 'adjusting', 'mood', 'hr', 'intervals', 'poisson', 'ci', 'ratio', 'score', 'chi', 'percent', 'computed', 'fewer', 'altered', 'receiving', 'ethnicity', 'involvement', 'behavioural', 'underlying']
+word: lesions .. neighbors: ['imaging', 'neurological', 'tomography', 'neck', 'injuries', 'inflammation', 'died', 'injury', 'woman', 'juvenile', 'cranial', 'asymptomatic', 'posterior', 'transverse', 'tadpoles', 'onset', 'traumatic', 'urine', 'dorsal', 'igg']
+word: detection .. neighbors: ['limit', 'quantification', 'sensor', 'electrode', 'hrp', 'gc', 'peroxide', 'optimized', 'precision', 'functionalized', 'colorimetric', 'pcr', 'reproducibility', 'accuracy', 'presenting', 'figures', 'nanotubes', 'count', 'glassy', 'sensitivity']
+word: day .. neighbors: ['onset', 'inherent', 'days', 'faced', 'night', 'hr', 'sessions', 'beginning', 'vera', 'performing', 'track', 'regular', 'demands', 'hour', 'semester', 'half', 'every', 'periods', 'farm', 'longer']
+word: authors .. neighbors: ['john', 'switzerland', 'journal', 'published', 'ltd', 'italy', 'bio', 'composite', 'disadvantages', 'ecology', 'british', 'planet', 'joint', 'symmetry', 'biogeography', 'alone', 'engines', 'proved', 'by', 'exist']
+word: activity .. neighbors: ['antioxidant', 'anticancer', 'mic', 'antifungal', 'albicans', 'docking', 'staphylococcus', 'closer', 'aureus', 'inhibitory', 'nocturnal', 'displayed', 'nh', 'lesser', 'oxidant', 'promise', 'chemically', 'sedentary', 'escherichia', 'diurnal']
+word: total .. neighbors: ['randomly', 'gallic', 'predominated', 'selected', 'fatty', 'nymphs', 'mercury', 'kg', 'admissions', 'participated', 'ad', 'excel', 'mg', 'thirteen', 'july', 'comprised', 'sold', 'phenolic', 'nh', 'ranged']
+word: third .. neighbors: ['second', 'fourth', 'semester', 'shortcomings', 'predominated', 'explains', 'benefited', 'hospitals', 'increment', 'go', 'commerce', 'transcription', 'center', 'select', 'divided', 'once', 'escherichia', 'catlica', 'gruyter', 'chronoamperometry']
+word: other .. neighbors: ['hand', 'similar', 'reflecting', 'like', 'reinforce', 'uniqueness', 'differs', 'neuropsychological', 'licensee', 'bolaos', 'sons', 'prez', 'martnez', 'interdisciplinary', 'sociodemographic', 'https', 'online', 'photoelectrocatalysis', 'phenomenological', 'iop']
+Topic 1 .. Time: 4 ===> ['job', 'either', 'through', 'relative', 'weighted', 'residence', 'quasi', 'parental', 'games', 'satisfaction']
+Visualize word embeddings ...
+word: job .. neighbors: ['satisfaction', 'jobs', 'unemployment', 'positively', 'moving', 'employment', 'distress', 'partner', 'organizational', 'registration', 'equivalence', 'feelings', 'adolescent', 'leave', 'strongest', 'planned', 'move', 'tend', 'leadership', 'institutional']
+word: either .. neighbors: ['occupy', 'rarely', 'fewer', 'seedlings', 'too', 'desired', 'slightly', 'or', 'minor', 'canopy', 'receive', 'respondents', 'cope', 'altering', 'larger', 'partially', 'efficiencies', 'neutral', 'performing', 'seasonally']
+word: through .. neighbors: ['device', 'applied', 'induced', 'civil', 'iterative', 'question', 'simulation', 'built', 'combines', 'inquiry', 'criminal', 'visualization', 'mechanism', 'executed', 'creative', 'accomplish', 'integrates', 'participation', 'interactive', 'logical']
+word: relative .. neighbors: ['humidity', 'abundance', 'variations', 'hz', 'declined', 'sound', 'residence', 'abundances', 'basal', 'pond', 'band', 'ctmax', 'diurnal', 'alongside', 'transitions', 'rainfall', 'intervals', 'sensitivity', 'consistently', 'seasonality']
+word: weighted .. neighbors: ['square', 'intervals', 'standardized', 'poisson', 'coordinates', 'stratified', 'calculate', 'chi', 'calculated', 'computed', 'midpoint', 'bayesian', 'dispersion', 'fitted', 'subset', 'interval', 'occupancy', 'yields', 'ordinary', 'clustering']
+word: residence .. neighbors: ['ethnic', 'humidity', 'census', 'poorest', 'adjusting', 'usd', 'stand', 'money', 'birth', 'height', 'logistic', 'fewer', 'hr', 'stratified', 'households', 'ci', 'employment', 'odds', 'proximity', 'adolescent']
+word: quasi .. neighbors: ['worked', 'experimental', 'mage', 'correlational', 'puce', 'transversal', 'participant', 'mathematics', 'classroom', 'sequential', 'quantitative', 'interviewed', 'semester', 'calculus', 'organized', 'discipline', 'ostrowski', 'hermite', 'pontifical', 'differentiable']
+word: parental .. neighbors: ['burnout', 'individualistic', 'directed', 'norms', 'socialization', 'leave', 'equality', 'mothers', 'varies', 'parents', 'mediation', 'agency', 'socially', 'societal', 'mage', 'poorest', 'reasons', 'adolescent', 'sharing', 'cultures']
+word: games .. neighbors: ['video', 'serious', 'game', 'motivate', 'stimulate', 'iplus', 'comprehension', 'usability', 'disabilities', 'persons', 'schooling', 'proposals', 'innovations', 'abilities', 'intellectual', 'mathematics', 'personalized', 'rehabilitation', 'scrum', 'platform']
+word: satisfaction .. neighbors: ['job', 'distress', 'organizational', 'feelings', 'trust', 'commitment', 'life', 'transparency', 'jobs', 'said', 'leadership', 'discipline', 'perceptions', 'subjects', 'unemployment', 'alternatives', 'teacher', 'weaknesses', 'willingness', 'comfort']
+Topic 2 .. Time: 0 ===> ['pls', 'fuzzy', 'sem', 'problem', 'del', 'waves', 'signals', 'nuclear', 'do', 'vertical']
+Visualize word embeddings ...
+word: pls .. neighbors: ['sem', 'profitability', 'companies', 'manufacturing', 'facultad', 'twitter', 'municipal', 'mediation', 'tourist', 'crisp', 'capital', 'lda', 'commerce', 'latent', 'ambato', 'informacao', 'cuba', 'tecnologias', 'servicio', 'cronbach']
+word: fuzzy .. neighbors: ['operator', 'computed', 'auxiliary', 'matlab', 'operators', 'stochastic', 'ordinary', 'simpson', 'ostrowski', 'singular', 'tables', 'rasmussen', 'classical', 'visualization', 'prove', 'calculus', 'convex', 'quantum', 'relations', 'integral']
+word: sem .. neighbors: ['pls', 'xrd', 'dispersive', 'ftir', 'latent', 'fourier', 'equation', 'cyclic', 'correlational', 'scanning', 'microscopy', 'infrared', 'mediation', 'explanatory', 'cubic', 'diffraction', 'voltammetry', 'structural', 'profitability', 'tem']
+word: problem .. neighbors: ['solving', 'verbal', 'conformable', 'suffers', 'serious', 'ep', 'concern', 'solve', 'minimize', 'equivalent', 'viable', 'thinking', 'mathematical', 'ordinary', 'things', 'generates', 'worldwide', 'declared', 'faced', 'multidrug']
+word: del .. neighbors: ['licencia', 'fundine', 'servicio', 'pontificia', 'para', 'salesiana', 'revista', 'neurologica', 'facultad', 'la', 'catolica', 'en', 'publicaciones', 'este', 'com', 'bajo', 'andrade', 'estudios', 'ramos', 'el']
+word: waves .. neighbors: ['shallow', 'traveling', 'atmosphere', 'rational', 'atmospheric', 'derivative', 'equation', 'ordinary', 'hz', 'kernel', 'inner', 'singular', 'infrasound', 'constructed', 'differentiable', 'nearby', 'simpson', 'plots', 'boundary', 'graphical']
+word: signals .. neighbors: ['signal', 'audio', 'recordings', 'cough', 'lava', 'convolutional', 'contain', 'nearby', 'picture', 'wireless', 'mid', 'coupling', 'persistent', 'noise', 'discharge', 'eye', 'feature', 'rf', 'task', 'connected']
+word: nuclear .. neighbors: ['mitochondrial', 'cytochrome', 'coi', 'rrna', 'osteology', 'mtdna', 'cytb', 'markers', 'morphometric', 'phylogenomic', 'nominal', 'putative', 'sequences', 'delimitation', 'monophyly', 'bp', 'locus', 'otus', 'mitogenomic', 'junior']
+word: do .. neighbors: ['not', 'jobs', 'does', 'com', 'align', 'require', 'rejected', 'comply', 'deployed', 'learn', 'sociedade', 'save', 'completely', 'themselves', 'nocturnal', 'necessarily', 'iot', 'own', 'safe', 'simon']
+word: vertical .. neighbors: ['wing', 'radio', 'canopy', 'experiencing', 'financial', 'se', 'explaining', 'cope', 'walls', 'ideas', 'perceptions', 'occupy', 'plots', 'independent', 'biotic', 'disturbance', 'sheet', 'optical', 'gradients', 'accounts']
+Topic 2 .. Time: 2 ===> ['strengthen', 'sp', 'iv', 'types', 'can', 'agnps', 'focuses', 'action', 'natural', 'iii']
+Visualize word embeddings ...
+word: strengthen .. neighbors: ['provincial', 'trust', 'icts', 'strengthened', 'improvement', 'strengthening', 'competencies', 'tailored', 'manner', 'enables', 'meaningful', 'acts', 'guiding', 'commitment', 'team', 'foster', 'empowerment', 'automate', 'authorities', 'dialogue']
+word: sp .. neighbors: ['nov', 'morphologically', 'staphylococcus', 'pristimantis', 'sister', 'differs', 'snout', 'tubercles', 'sized', 'conspicuous', 'congeners', 'coloration', 'osteology', 'fold', 'flowers', 'monophyletic', 'panama', 'male', 'distinctive', 'undescribed']
+word: iv .. neighbors: ['iii', 'exceeded', 'ii', 'intestinal', 'clades', 'expression', 'pharmacology', 'searched', 'subfamilies', 'keywords', 'attribution', 'bmj', 'conceptualization', 'bolaos', 'entrepreneurship', 'singapore', 'behalf', 'photoelectrocatalysis', 'commons', 'basel']
+word: types .. neighbors: ['complicated', 'contributed', 'wood', 'different', 'biomass', 'enrichment', 'coordinates', 'leaving', 'substantially', 'lost', 'hotspots', 'quantifying', 'elaboration', 'formed', 'alone', 'sections', 'artculo', 'phenomenological', 'http', 'springer']
+word: can .. neighbors: ['be', 'cause', 'easily', 'distinguished', 'encourage', 'tend', 'conserve', 'tends', 'comprehend', 'incorporated', 'situations', 'managed', 'cannot', 'help', 'arise', 'typically', 'alter', 'relate', 'offline', 'useful']
+word: agnps .. neighbors: ['silver', 'colorimetric', 'nanoparticles', 'quick', 'antiviral', 'functionalized', 'prepared', 'capable', 'aqueous', 'ions', 'pulse', 'nps', 'mercury', 'vis', 'gold', 'synthetized', 'viruses', 'chemically', 'extract', 'solanum']
+word: focuses .. neighbors: ['disaster', 'circumstances', 'par', 'explores', 'therapies', 'depends', 'lies', 'integrates', 'summarizes', 'introduces', 'compares', 'brings', 'intends', 'examines', 'tailored', 'collaborative', 'recurring', 'reactions', 'ontological', 'documentary']
+word: action .. neighbors: ['albicans', 'aureus', 'mechanism', 'autores', 'staphylococcus', 'go', 'inhibition', 'goes', 'vitro', 'membrane', 'antibacterial', 'conflicts', 'undergraduate', 'oxide', 'oxidant', 'combat', 'safe', 'prone', 'innate', 'theories']
+word: natural .. neighbors: ['sciences', 'antioxidants', 'history', 'harnessing', 'museum', 'studying', 'inspired', 'light', 'dyes', 'publishing', 'footprint', 'nut', 'latitude', 'preservation', 'carotenoid', 'gas', 'overlooked', 'museums', 'agriculture', 'friendly']
+word: iii .. neighbors: ['ii', 'iv', 'dispersive', 'scanning', 'redox', 'photoanode', 'clusters', 'anode', 'densities', 'neither', 'bdd', 'voltammetry', 'fourier', 'cytotoxicity', 'fe', 'electrodes', 'cyclic', 'microscopy', 'cubic', 'ions']
+Topic 2 .. Time: 4 ===> ['low', 'all', 'assessed', 'publishing', 'john', 'concentrations', 'many', 'licence', 'science', 'no']
+Visualize word embeddings ...
+word: low .. neighbors: ['high', 'income', 'moderate', 'grade', 'amounts', 'extremely', 'lower', 'ng', 'nonetheless', 'middle', 'varying', 'intermediate', 'elevated', 'plasticity', 'relatively', 'cost', 'partly', 'suitability', 'fidelity', 'moderately']
+word: all .. neighbors: ['reserved', 'rights', 'brasileira', 'politecnica', 'autonoma', 'facultad', 'except', 'publicaciones', 'fundine', 'habana', 'medicas', 'estudios', 'sociedad', 'informacao', 'sede', 'salesiana', 'universidad', 'nacional', 'escuela', 'ciencias']
+word: assessed .. neighbors: ['measured', 'bivariate', 'chi', 'mood', 'quantified', 'administered', 'stratified', 'poisson', 'likert', 'performed', 'statistically', 'tests', 'analysed', 'july', 'shown', 'found', 'correlations', 'studied', 'assays', 'thirteen']
+word: publishing .. neighbors: ['sciences', 'licence', 'ltd', 'publishers', 'permissions', 'permitted', 'informa', 'manuscript', 'uk', 'org', 'trading', 'switzerland', 'author', 'composite', 'published', 'british', 'mol', 'academy', 'francis', 'approved']
+word: john .. neighbors: ['journal', 'british', 'ltd', 'published', 'joint', 'linnean', 'informa', 'ecology', 'italy', 'biogeography', 'francis', 'uk', 'authors', 'press', 'licence', 'trading', 'org', 'correction', 'gradients', 'peoples']
+word: concentrations .. neighbors: ['cadmium', 'permissible', 'sold', 'metal', 'heavy', 'mic', 'mercury', 'contaminants', 'turbidity', 'efficiencies', 'mg', 'densities', 'colorimetric', 'concentration', 'kg', 'nh', 'respective', 'soluble', 'gallic', 'cytotoxicity']
+word: many .. neighbors: ['numerous', 'unnamed', 'underestimated', 'still', 'unfortunately', 'widely', 'geography', 'overlooked', 'manufacturing', 'nevertheless', 'remain', 'exist', 'cannot', 'infect', 'sometimes', 'specialized', 'pencil', 'naturally', 'initiatives', 'neotropics']
+word: licence .. neighbors: ['exclusive', 'ltd', 'germany', 'license', 'ag', 'author', 'publishing', 'org', 'switzerland', 'nature', 'permitted', 'holds', 'british', 'under', 'proportions', 'john', 'journal', 'mol', 'correction', 'engines']
+word: science .. neighbors: ['lda', 'publishers', 'scopus', 'pubmed', 'scholar', 'databases', 'google', 'citizen', 'innovation', 'collaboration', 'business', 'keywords', 'portuguese', 'scielo', 'papers', 'engines', 'interested', 'conduct', 'trust', 'clinician']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+Topic 3 .. Time: 0 ===> ['microbial', 'reaction', 'parasite', 'laboratory', 'identity', 'most', 'approaches', 'closely', 'parasites', 'tci']
+Visualize word embeddings ...
+word: microbial .. neighbors: ['yeast', 'fungal', 'plasma', 'pathogenic', 'extensively', 'fungus', 'albicans', 'membrane', 'grown', 'multidrug', 'staphylococcus', 'assembly', 'pivotal', 'peptide', 'underestimated', 'synthetized', 'pathogenesis', 'aureus', 'insects', 'hotspots']
+word: reaction .. neighbors: ['polymerase', 'gel', 'chain', 'polymorphism', 'kinetics', 'starts', 'subjected', 'adsorption', 'pcr', 'plasma', 'colorimetric', 'ftir', 'recombination', 'cellular', 'assays', 'filtration', 'library', 'ion', 'xrd', 'reactivity']
+word: parasite .. neighbors: ['causative', 'bugs', 'triatomine', 'trypanosoma', 'falciparum', 'cruzi', 'transmitted', 'parasitic', 'polymorphism', 'dtus', 'relatedness', 'neglected', 'typing', 'recombination', 'pathway', 'pathogenesis', 'clonal', 'modifying', 'plasma', 'feces']
+word: laboratory .. neighbors: ['experiments', 'semi', 'operating', 'outpatient', 'prescribed', 'reach', 'pilot', 'trials', 'center', 'weeks', 'hours', 'hospitals', 'tested', 'outcome', 'imaging', 'team', 'ms', 'intestinal', 'raised', 'oral']
+word: identity .. neighbors: ['differentiable', 'auxiliary', 'notion', 'derive', 'calculus', 'quantum', 'simpson', 'convexity', 'identities', 'ostrowski', 'coordinated', 'integrals', 'hermite', 'hadamard', 'midpoint', 'formula', 'establish', 'prove', 'clarify', 'affinities']
+word: most .. neighbors: ['prevalent', 'frequent', 'belonged', 'widespread', 'common', 'biodiverse', 'influential', 'none', 'ancestor', 'predominated', 'predominantly', 'varies', 'frequently', 'evident', 'widely', 'rest', 'rich', 'subfamilies', 'treat', 'efficiencies']
+word: approaches .. neighbors: ['combine', 'discovery', 'iterative', 'occupied', 'ways', 'inclusive', 'grid', 'addressing', 'svm', 'promise', 'integrates', 'uniqueness', 'scheme', 'therapeutic', 'regulatory', 'frameworks', 'ordinary', 'prove', 'tailored', 'referred']
+word: closely .. neighbors: ['undescribed', 'ancestor', 'seems', 'allopatric', 'morphologically', 'related', 'bolivian', 'sister', 'synonym', 'french', 'monophyletic', 'divergent', 'infecting', 'unrelated', 'rhinella', 'subspecies', 'speciation', 'guiana', 'unnamed', 'separate']
+word: parasites .. neighbors: ['clonal', 'infecting', 'relatedness', 'meal', 'recombination', 'plasmodium', 'falciparum', 'causative', 'isolate', 'typing', 'polymorphism', 'wild', 'assay', 'virulence', 'dtus', 'appeared', 'exon', 'sympatric', 'nucleotide', 'pcr']
+word: tci .. neighbors: ['dtus', 'discrete', 'cruzi', 'typing', 'relatedness', 'polymorphism', 'trypanosoma', 'exon', 'separate', 'strains', 'meal', 'infected', 'died', 'triatoma', 'lineage', 'infecting', 'bolivian', 'clonal', 'genomes', 'rhodnius']
+Topic 3 .. Time: 2 ===> ['kg', 'first', 'province', 'leave', 'once', 'vs', 'pre', 'no', 'consumption', 'residents']
+Visualize word embeddings ...
+word: kg .. neighbors: ['mg', 'permissible', 'removed', 'cadmium', 'percentages', 'exceeded', 'ranged', 'cubic', 'sold', 'consuming', 'dosage', 'densities', 'turbidity', 'heavy', 'footprint', 'mercury', 'iron', 'feces', 'concentrations', 'mol']
+word: first .. neighbors: ['second', 'fourth', 'report', 'third', 'semester', 'revised', 'th', 'prospective', 'record', 'briefly', 'carchi', 'step', 'southeast', 'twenty', 'reason', 'injuries', 'explains', 'documented', 'initial', 'evaluates']
+word: province .. neighbors: ['carchi', 'morona', 'loja', 'guayas', 'canton', 'esmeraldas', 'pichincha', 'slope', 'imbabura', 'santo', 'tungurahua', 'domingo', 'competitiveness', 'oro', 'chimborazo', 'cotopaxi', 'located', 'northwestern', 'provinces', 'collecting']
+word: leave .. neighbors: ['norms', 'parental', 'poorest', 'equality', 'reflect', 'tourists', 'ethnic', 'administered', 'longer', 'job', 'holds', 'mothers', 'laws', 'policies', 'seeking', 'axes', 'directed', 'residence', 'licensee', 'section']
+word: once .. neighbors: ['week', 'benefited', 'became', 'virtually', 'motivated', 'subspecies', 'fire', 'worked', 'evident', 'whom', 'semester', 'mage', 'gave', 'nearly', 'ages', 'formative', 'organized', 'ancestor', 'ended', 'completed']
+word: vs .. neighbors: ['leaf', 'taught', 'subjects', 'shorter', 'root', 'equal', 'ng', 'cycling', 'comparisons', 'curve', 'mg', 'decomposition', 'italy', 'ci', 'much', 'dna', 'white', 'pronounced', 'pr', 'germany']
+word: pre .. neighbors: ['post', 'administered', 'experiment', 'answers', 'comprehension', 'sessions', 'quasi', 'getting', 'link', 'anova', 'mage', 'reflect', 'stimulation', 'statistically', 'skills', 'measurements', 'verbal', 'intervention', 'spss', 'pearson']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+word: consumption .. neighbors: ['alcohol', 'drinking', 'intake', 'harmful', 'mediation', 'week', 'consumers', 'attitudes', 'substance', 'heavy', 'meter', 'tli', 'explanatory', 'cadmium', 'adolescent', 'electricity', 'electrical', 'consuming', 'eating', 'sold']
+word: residents .. neighbors: ['tourists', 'municipal', 'empowerment', 'tourism', 'perceptions', 'postgraduate', 'involvement', 'puerto', 'administered', 'tourist', 'bivariate', 'mothers', 'commerce', 'canton', 'registration', 'february', 'employment', 'thirteen', 'planned', 'mediating']
+Topic 3 .. Time: 4 ===> ['epidemiological', 'microbiological', 'clusters', 'parasites', 'immune', 'suggest', 'leaf', 'large', 'strains', 'tci']
+Visualize word embeddings ...
+word: epidemiological .. neighbors: ['nationwide', 'epidemiology', 'surveillance', 'neglected', 'hospitalized', 'prospective', 'retrospective', 'outbreaks', 'reporting', 'prisma', 'causative', 'relatedness', 'summarize', 'suspected', 'declines', 'morbidity', 'pediatric', 'meal', 'prompt', 'panel']
+word: microbiological .. neighbors: ['musa', 'klebsiella', 'staphylococcus', 'solanum', 'extract', 'albicans', 'gallic', 'bacterial', 'pulse', 'hospitals', 'escherichia', 'assay', 'assays', 'producing', 'colaizzi', 'isolate', 'antifungal', 'farm', 'epidemiology', 'viral']
+word: clusters .. neighbors: ['cluster', 'provincial', 'specialization', 'dispersive', 'morphometric', 'ray', 'concordance', 'iii', 'hypothesize', 'extremely', 'putative', 'xrd', 'rasmussen', 'atomic', 'spectroscopy', 'scanning', 'fourier', 'diffraction', 'recombination', 'comprised']
+word: parasites .. neighbors: ['clonal', 'infecting', 'relatedness', 'meal', 'recombination', 'plasmodium', 'falciparum', 'causative', 'isolate', 'typing', 'polymorphism', 'wild', 'assay', 'virulence', 'dtus', 'appeared', 'exon', 'sympatric', 'nucleotide', 'pcr']
+word: immune .. neighbors: ['innate', 'rna', 'phenotypes', 'receptor', 'pathogenic', 'virulence', 'targets', 'screened', 'homeostasis', 'albicans', 'polymerase', 'mammalian', 'inflammatory', 'pathogenesis', 'lung', 'recombination', 'modifying', 'plasma', 'cellular', 'biochemical']
+word: suggest .. neighbors: ['declined', 'conversely', 'findings', 'indicate', 'suggesting', 'indicating', 'revealed', 'highlight', 'specialized', 'hypothesis', 'diverged', 'showed', 'underscore', 'allopatric', 'observed', 'diets', 'hypothesize', 'fidelity', 'expected', 'show']
+word: leaf .. neighbors: ['leaves', 'lineage', 'extract', 'plant', 'bright', 'trees', 'nutrient', 'solanum', 'fungus', 'genera', 'vs', 'gallic', 'complexes', 'antioxidants', 'cycling', 'explaining', 'biomass', 'montane', 'wood', 'taylor']
+word: large .. neighbors: ['sized', 'differ', 'smaller', 'trap', 'rodent', 'overlap', 'subset', 'thousands', 'decreasing', 'diameter', 'sub', 'continents', 'specialists', 'dispersal', 'visiting', 'hypothesize', 'abundances', 'rodents', 'grow', 'genetically']
+word: strains .. neighbors: ['tci', 'mdr', 'multidrug', 'isolate', 'exon', 'recombination', 'relatedness', 'coli', 'escherichia', 'dtus', 'clonal', 'polymerase', 'virulence', 'genomes', 'isolates', 'polymorphism', 'tumors', 'genomic', 'meal', 'typing']
+word: tci .. neighbors: ['dtus', 'discrete', 'cruzi', 'typing', 'relatedness', 'polymorphism', 'trypanosoma', 'exon', 'separate', 'strains', 'meal', 'infected', 'died', 'triatoma', 'lineage', 'infecting', 'bolivian', 'clonal', 'genomes', 'rhodnius']
+Topic 4 .. Time: 0 ===> ['actual', 'integrated', 'integration', 'sensor', 'described', 'times', 'peru', 'electrode', 'otus', 'should']
+Visualize word embeddings ...
+word: actual .. neighbors: ['socially', 'infestation', 'directed', 'path', 'referral', 'prescribed', 'socialization', 'behavioral', 'lastly', 'brasileira', 'curricula', 'globally', 'educators', 'emerge', 'update', 'publicaciones', 'errors', 'medicas', 'constructs', 'routines']
+word: integrated .. neighbors: ['forecast', 'incorporates', 'tailored', 'architectures', 'things', 'hybrid', 'registration', 'implemented', 'referral', 'epidemiological', 'hazards', 'ip', 'integrates', 'contextual', 'encompassing', 'triangulation', 'projected', 'codes', 'municipalities', 'nationwide']
+word: integration .. neighbors: ['personalized', 'things', 'integrates', 'fidelity', 'ieee', 'combines', 'ip', 'simulation', 'capabilities', 'equipment', 'privacy', 'iot', 'pedagogical', 'normative', 'team', 'weaknesses', 'implementation', 'provincial', 'authorities', 'facilitated']
+word: sensor .. neighbors: ['peroxide', 'glassy', 'functionalized', 'hydrogen', 'nanotubes', 'colorimetric', 'electrode', 'reproducibility', 'glucose', 'sensing', 'fcnts', 'electric', 'potentials', 'quantification', 'sensors', 'vis', 'titanium', 'deployed', 'gc', 'dioxide']
+word: described .. neighbors: ['illustrated', 'illustrations', 'specimen', 'mainland', 'department', 'herein', 'magnolia', 'genus', 'unnamed', 'rubus', 'nov', 'name', 'lowlands', 'synonym', 'synonyms', 'holotype', 'notes', 'diversified', 'speciose', 'belong']
+word: times .. neighbors: ['shorter', 'forced', 'biased', 'hydroxyl', 'adjusting', 'larger', 'seek', 'faster', 'considerations', 'distancing', 'odds', 'peak', 'insular', 'demonstrates', 'height', 'equal', 'regular', 'nocturnal', 'efficiencies', 'remained']
+word: peru .. neighbors: ['colombia', 'bolivia', 'french', 'guatemala', 'salvador', 'paraguay', 'uruguay', 'argentina', 'brazil', 'venezuela', 'chile', 'cuba', 'cordillera', 'costa', 'rica', 'panama', 'mexico', 'colombian', 'guiana', 'basin']
+word: electrode .. neighbors: ['gc', 'glassy', 'peroxide', 'nanotubes', 'fcnts', 'tio', 'hydrogen', 'titanium', 'boron', 'electrodes', 'modified', 'diamond', 'functionalized', 'photoanode', 'bdd', 'reproducibility', 'potentials', 'doped', 'electric', 'electrochemical']
+word: otus .. neighbors: ['delimited', 'mitogenomic', 'nominal', 'mtdna', 'assembled', 'delimitation', 'cytochrome', 'mitochondrial', 'coi', 'taxonomically', 'calibrated', 'reconstruct', 'sequences', 'putative', 'monophyly', 'orders', 'morphometric', 'undescribed', 'taxonomic', 'spatially']
+word: should .. neighbors: ['protect', 'encourage', 'designing', 'be', 'disaster', 'tailored', 'codes', 'continues', 'promote', 'inform', 'must', 'looking', 'immediate', 'indeed', 'guide', 'policy', 'offline', 'providers', 'autores', 'safeguard']
+Topic 4 .. Time: 2 ===> ['find', 'diversification', 'numbers', 'account', 'skin', 'negative', 'approaches', 'when', 'conditions', 'rr']
+Visualize word embeddings ...
+word: find .. neighbors: ['relate', 'supporting', 'establishes', 'impose', 'kernel', 'arise', 'hypothesize', 'derived', 'simulations', 'argues', 'infer', 'moving', 'biotic', 'neutral', 'auxiliary', 'dominance', 'conclude', 'abiotic', 'dialogue', 'nut']
+word: diversification .. neighbors: ['miocene', 'dispersals', 'ancient', 'pliocene', 'pleistocene', 'speciation', 'amazonia', 'shield', 'spatio', 'atlantic', 'mya', 'toads', 'diversified', 'diverged', 'amazonian', 'neotropics', 'outstanding', 'trans', 'lowlands', 'west']
+word: numbers .. neighbors: ['conversely', 'differentiable', 'midpoint', 'parameter', 'motion', 'equivalent', 'fractional', 'integrals', 'physically', 'specificity', 'riemann', 'auxiliary', 'conformable', 'vivas', 'operator', 'kernel', 'derive', 'special', 'ostrowski', 'calculus']
+word: account .. neighbors: ['taking', 'reverse', 'take', 'into', 'consideration', 'explaining', 'warm', 'sections', 'seeking', 'impose', 'taken', 'abiotic', 'integrates', 'looking', 'instability', 'involve', 'bias', 'try', 'consider', 'publishers']
+word: skin .. neighbors: ['lesions', 'injuries', 'receiving', 'frog', 'metabolic', 'granular', 'urine', 'innate', 'contact', 'amphibian', 'dorsal', 'appear', 'inflammatory', 'hr', 'staphylococcus', 'tadpoles', 'transverse', 'tubercles', 'oral', 'peptides']
+word: negative .. neighbors: ['positive', 'binomial', 'false', 'feelings', 'affect', 'stronger', 'proportional', 'unemployment', 'effect', 'affectation', 'positively', 'exceeding', 'insomnia', 'impacts', 'density', 'consistently', 'displayed', 'involvement', 'trigger', 'fear']
+word: approaches .. neighbors: ['combine', 'discovery', 'iterative', 'occupied', 'ways', 'inclusive', 'grid', 'addressing', 'svm', 'promise', 'integrates', 'uniqueness', 'scheme', 'therapeutic', 'regulatory', 'frameworks', 'ordinary', 'prove', 'tailored', 'referred']
+word: when .. neighbors: ['evident', 'receive', 'comparing', 'moment', 'task', 'zero', 'avoiding', 'acm', 'tschilas', 'entrepreneurship', 'reproduction', 'pramo', 'commons', 'gruyter', 'iop', 'politcnica', 'photoelectrocatalysis', 'phenomenological', 'conceptualization', 'permits']
+word: conditions .. neighbors: ['housing', 'composite', 'humid', 'degraded', 'inadequate', 'controlled', 'bare', 'temperatures', 'cope', 'pilot', 'requiring', 'formulation', 'adapting', 'discoloration', 'raising', 'occupy', 'urbanization', 'oxidation', 'humidity', 'canopy']
+word: rr .. neighbors: ['younger', 'ci', 'hr', 'adjusting', 'reductions', 'mood', 'pr', 'hospitalization', 'venous', 'anode', 'girls', 'deaths', 'arterial', 'reactive', 'shorter', 'hazard', 'money', 'usd', 'odds', 'count']
+Topic 4 .. Time: 4 ===> ['having', 'related', 'be', 'countries', 'non', 'single', 'published', 'reference', 'available', 'america']
+Visualize word embeddings ...
+word: having .. neighbors: ['absent', 'solely', 'distinguished', 'snout', 'enlarged', 'congeners', 'distinctive', 'dorsal', 'lacking', 'moderately', 'shorter', 'differs', 'conspicuous', 'equal', 'neck', 'combination', 'clearly', 'easily', 'immediately', 'regular']
+word: related .. neighbors: ['closely', 'positively', 'correlated', 'concerning', 'interactions', 'unrelated', 'clearly', 'negatively', 'associated', 'demographics', 'seems', 'tackle', 'addressed', 'via', 'stressors', 'multidisciplinary', 'behalf', 'basel', 'multidimensional', 'http']
+word: be .. neighbors: ['should', 'could', 'can', 'considered', 'contexts', 'seem', 'tends', 'encourage', 'freely', 'might', 'viable', 'proper', 'looking', 'arise', 'would', 'influential', 'minimize', 'cannot', 'must', 'offline']
+word: countries .. neighbors: ['salvador', 'paraguay', 'nations', 'guatemala', 'uruguay', 'cuba', 'invariance', 'caribbean', 'middle', 'latin', 'individualistic', 'irt', 'argentina', 'bolivia', 'equivalence', 'tv', 'participating', 'invariant', 'conspiracy', 'fear']
+word: non .. neighbors: ['probabilistic', 'mixed', 'sampling', 'native', 'quantitative', 'proportional', 'random', 'convenience', 'coordinates', 'breeding', 'invasive', 'disorders', 'reflections', 'counterparts', 'consistently', 'urine', 'particular', 'scope', 'transversal', 'attribution']
+word: single .. neighbors: ['rna', 'markov', 'nucleotide', 'exon', 'reaction', 'polymerase', 'gel', 'fixed', 'paired', 'likelihood', 'scattered', 'alongside', 'diameter', 'enlarged', 'infecting', 'interpreted', 'filter', 'filtration', 'fitted', 'comprising']
+word: published .. neighbors: ['john', 'press', 'journal', 'uk', 'informa', 'org', 'portuguese', 'ltd', 'permissions', 'british', 'trading', 'publishing', 'linnean', 'journals', 'author', 'manuscript', 'scopus', 'publishers', 'peer', 'licence']
+word: reference .. neighbors: ['discrete', 'agreement', 'languages', 'transcribed', 'flexible', 'cruzi', 'uk', 'sign', 'territories', 'trading', 'tract', 'organized', 'exon', 'usage', 'european', 'andina', 'dtus', 'typing', 'interview', 'wcag']
+word: available .. neighbors: ['no', 'timely', 'portuguese', 'official', 'discharge', 'freely', 'deficient', 'material', 'unusual', 'permissions', 'permitted', 'peer', 'unfortunately', 'update', 'suspected', 'campaigns', 'nc', 'gaps', 'needed', 'call']
+word: america .. neighbors: ['latin', 'south', 'caribbean', 'american', 'republic', 'italy', 'north', 'africa', 'germany', 'rubus', 'guatemala', 'meeting', 'revista', 'francisco', 'mexico', 'east', 'outbreaks', 'nations', 'decade', 'paraguay']
+Topic 5 .. Time: 0 ===> ['without', 'atmospheric', 'system', 'two', 'which', 'many', 'all', 'also', 'size', 'described']
+Visualize word embeddings ...
+word: without .. neighbors: ['photovoltaic', 'putting', 'dosage', 'tracking', 'fibers', 'marks', 'lost', 'equal', 'harnessing', 'easily', 'necessarily', 'aware', 'solar', 'operating', 'feel', 'supervision', 'usual', 'girls', 'redox', 'regular']
+word: atmospheric .. neighbors: ['atmosphere', 'waves', 'band', 'steel', 'eco', 'infrasound', 'degraded', 'hz', 'variations', 'seismic', 'biodegradable', 'sensing', 'streams', 'glacier', 'gradient', 'inner', 'abiotic', 'equatorial', 'volcanoes', 'colorimetric']
+word: system .. neighbors: ['automate', 'rasmussen', 'sufficient', 'equipped', 'links', 'server', 'equipment', 'hybrid', 'architectures', 'web', 'electricity', 'provincial', 'strengthen', 'things', 'module', 'optimizes', 'intelligent', 'sensory', 'electrical', 'friendly']
+word: two .. neighbors: ['consisting', 'inhabiting', 'six', 'locations', 'hundred', 'coi', 'five', 'displaced', 'randomly', 'localities', 'four', 'nuclear', 'mexico', 'diagnosed', 'morphometrics', 'fragments', 'dimensional', 'highland', 'whom', 'geometric']
+word: which .. neighbors: ['turn', 'what', 'properly', 'licensee', 'garca', 'springer', 'employer', 'attribution', 'galpagos', 'basel', 'spectrophotometry', 'entrepreneurship', 'reproduction', 'wiley', 'neuropsychological', 'manab', 'chronoamperometry', 'sons', 'politcnica', 'artculo']
+word: many .. neighbors: ['numerous', 'unnamed', 'underestimated', 'still', 'unfortunately', 'widely', 'geography', 'overlooked', 'manufacturing', 'nevertheless', 'remain', 'exist', 'cannot', 'infect', 'sometimes', 'specialized', 'pencil', 'naturally', 'initiatives', 'neotropics']
+word: all .. neighbors: ['reserved', 'rights', 'brasileira', 'politecnica', 'autonoma', 'facultad', 'except', 'publicaciones', 'fundine', 'habana', 'medicas', 'estudios', 'sociedad', 'informacao', 'sede', 'salesiana', 'universidad', 'nacional', 'escuela', 'ciencias']
+word: also .. neighbors: ['generalize', 'illustrations', 'lacks', 'noted', 'intraspecific', 'highlight', 'newly', 'equally', 'differentiated', 'garca', 'conceptualization', 'reproduction', 'periodicals', 'disproportionately', 'spectrophotometry', 'unrestricted', 'mdpi', 'springer', 'neuropsychological', 'http']
+word: size .. neighbors: ['body', 'sizes', 'tem', 'heterogeneous', 'precipitation', 'particle', 'tail', 'latitudinal', 'documenting', 'smaller', 'drive', 'subset', 'minimal', 'equal', 'drivers', 'seasonality', 'head', 'microscopy', 'coloration', 'congeners']
+word: described .. neighbors: ['illustrated', 'illustrations', 'specimen', 'mainland', 'department', 'herein', 'magnolia', 'genus', 'unnamed', 'rubus', 'nov', 'name', 'lowlands', 'synonym', 'synonyms', 'holotype', 'notes', 'diversified', 'speciose', 'belong']
+Topic 5 .. Time: 2 ===> ['antioxidant', 'extraction', 'discoloration', 'functional', 'min', 'performed', 'laboratory', 'days', 'hr', 'density']
+Visualize word embeddings ...
+word: antioxidant .. neighbors: ['peel', 'carotenoid', 'phytochemical', 'uplc', 'phenolic', 'extract', 'antioxidants', 'aqueous', 'cyclic', 'hplc', 'pulse', 'voltammetry', 'bioactive', 'carotenoids', 'colorimetric', 'compound', 'vis', 'fourier', 'gallic', 'prepared']
+word: extraction .. neighbors: ['crisp', 'tissue', 'liquid', 'dna', 'carotenoid', 'optimized', 'storage', 'convolutional', 'spectrometry', 'fatty', 'extracted', 'ion', 'uplc', 'sanitary', 'processing', 'scielo', 'ecuadoriensis', 'blood', 'filtration', 'intestinal']
+word: discoloration .. neighbors: ['nh', 'min', 'anode', 'redox', 'ph', 'mm', 'bare', 'soluble', 'efficiencies', 'cm', 'reproducibility', 'ion', 'yellow', 'synthetized', 'diameter', 'adsorption', 'gel', 'turbidity', 'wt', 'mineralization']
+word: functional .. neighbors: ['basal', 'filtering', 'trait', 'disturbances', 'dispersion', 'assemblages', 'traits', 'disturbance', 'recovery', 'enrichment', 'nutritional', 'coexistence', 'productivity', 'revealing', 'quantifying', 'mammal', 'turnover', 'diversity', 'decreases', 'native']
+word: min .. neighbors: ['discoloration', 'cm', 'anode', 'densities', 'adsorption', 'mineralization', 'efficiencies', 'bare', 'nh', 'ma', 'sessions', 'turbidity', 'reproducibility', 'filtration', 'cod', 'ph', 'bdd', 'tio', 'cubic', 'usual']
+word: performed .. neighbors: ['spss', 'bivariate', 'chi', 'february', 'poisson', 'july', 'fitted', 'pearson', 'mood', 'multivariate', 'library', 'calculate', 'docking', 'scielo', 'logistic', 'september', 'statistical', 'randomly', 'administered', 'categorical']
+word: laboratory .. neighbors: ['experiments', 'semi', 'operating', 'outpatient', 'prescribed', 'reach', 'pilot', 'trials', 'center', 'weeks', 'hours', 'hospitals', 'tested', 'outcome', 'imaging', 'team', 'ms', 'intestinal', 'raised', 'oral']
+word: days .. neighbors: ['september', 'onset', 'periods', 'lasting', 'retrospective', 'median', 'duration', 'february', 'hour', 'spss', 'doses', 'outcome', 'younger', 'july', 'adjusting', 'predominated', 'viability', 'stay', 'outpatient', 'neonatal']
+word: hr .. neighbors: ['rr', 'adjusting', 'ci', 'odds', 'receiving', 'hazard', 'ratio', 'younger', 'ratios', 'physically', 'reactive', 'arterial', 'reproducibility', 'count', 'stay', 'height', 'sessions', 'milk', 'confidence', 'onset']
+word: density .. neighbors: ['densities', 'basal', 'plots', 'abundances', 'wood', 'abundance', 'humid', 'dioxide', 'disturbance', 'hydroxyl', 'surrounding', 'buffer', 'sensing', 'turbidity', 'interspecific', 'alongside', 'beta', 'wing', 'maintained', 'diameter']
+Topic 5 .. Time: 4 ===> ['frog', 'become', 'isolated', 'medium', 'dispersed', 'isolation', 'most', 'life', 'within', 'author']
+Visualize word embeddings ...
+word: frog .. neighbors: ['frogs', 'peptides', 'taylor', 'evolved', 'anura', 'ancestor', 'shield', 'undescribed', 'exhibiting', 'ecologically', 'boana', 'discovered', 'colored', 'tadpoles', 'peptide', 'toads', 'diverged', 'sigmodontine', 'bright', 'monophyletic']
+word: become .. neighbors: ['complicated', 'brought', 'distancing', 'channels', 'citizen', 'attacks', 'poses', 'advance', 'knowing', 'increasingly', 'cybersecurity', 'everything', 'come', 'mitigate', 'powerful', 'cope', 'enrich', 'seek', 'path', 'messages']
+word: isolated .. neighbors: ['grown', 'strains', 'fragment', 'hospitals', 'abundances', 'retrospective', 'farms', 'farm', 'reductions', 'antibacterial', 'adult', 'plants', 'ancient', 'genetically', 'died', 'mdr', 'multidrug', 'inhabiting', 'staphylococcus', 'prone']
+word: medium .. neighbors: ['sized', 'original', 'enterprises', 'any', 'fluid', 'provided', 'license', 'businesses', 'rodents', 'fashion', 'cortez', 'assays', 'simulated', 'viability', 'pointed', 'vivas', 'aqueous', 'acids', 'head', 'properly']
+word: dispersed .. neighbors: ['dispersals', 'diverged', 'seeds', 'diversified', 'night', 'broadly', 'mya', 'trans', 'elevations', 'declined', 'unnamed', 'allopatric', 'pliocene', 'conspicuous', 'shield', 'diameter', 'tubercles', 'seasonally', 'absent', 'miocene']
+word: isolation .. neighbors: ['began', 'diverged', 'allopatric', 'diversified', 'dispersals', 'promoted', 'miocene', 'pliocene', 'atlantic', 'lockdown', 'pleistocene', 'outbreak', 'mandatory', 'unable', 'glacial', 'confinement', 'identifies', 'mya', 'changed', 'impacted']
+word: most .. neighbors: ['prevalent', 'frequent', 'belonged', 'widespread', 'common', 'biodiverse', 'influential', 'none', 'ancestor', 'predominated', 'predominantly', 'varies', 'frequently', 'evident', 'widely', 'rest', 'rich', 'subfamilies', 'treat', 'efficiencies']
+word: life .. neighbors: ['satisfaction', 'quality', 'distress', 'cycle', 'job', 'alternatives', 'tend', 'purpose', 'costs', 'jobs', 'history', 'save', 'put', 'building', 'european', 'meaning', 'willingness', 'frontal', 'illness', 'feelings']
+word: within .. neighbors: ['nominal', 'tribe', 'variability', 'vast', 'delimited', 'broader', 'coexist', 'preferences', 'speciose', 'distributed', 'anuran', 'set', 'existence', 'phytelephas', 'ancestral', 'biogeographical', 'notably', 'seven', 'embedded', 'neotropics']
+word: author .. neighbors: ['license', 'exclusive', 'licence', 'switzerland', 'ltd', 'ag', 'publishing', 'nature', 'published', 'press', 'informa', 'john', 'editor', 'permitted', 'journal', 'british', 'minimize', 'permissions', 'correction', 'org']
+Topic 6 .. Time: 0 ===> ['stage', 'since', 'case', 'vertebrate', 'native', 'been', 'available', 'composition', 'described', 'examined']
+Visualize word embeddings ...
+word: stage .. neighbors: ['maturity', 'late', 'trait', 'acting', 'influences', 'depend', 'takes', 'foreign', 'atmosphere', 'larger', 'libertarian', 'decline', 'typical', 'affective', 'sexual', 'strongest', 'socio', 'extended', 'onset', 'artculo']
+word: since .. neighbors: ['beginning', 'persistence', 'influential', 'necessarily', 'clinician', 'curricula', 'recognize', 'put', 'prompt', 'frontier', 'depend', 'glacial', 'behind', 'exists', 'francis', 'deformation', 'exist', 'challenging', 'fire', 'century']
+word: case .. neighbors: ['patient', 'manuscript', 'presentation', 'report', 'woman', 'details', 'reviews', 'evaluates', 'movement', 'circumstances', 'competitiveness', 'demands', 'department', 'he', 'examines', 'pneumonia', 'parish', 'rare', 'un', 'inform']
+word: vertebrate .. neighbors: ['anuran', 'lowlands', 'vertebrates', 'speciation', 'hosts', 'speciose', 'spatio', 'invasion', 'evolutionary', 'unfortunately', 'neotropics', 'atlantic', 'biogeographic', 'documenting', 'diversification', 'anurans', 'toads', 'magnolia', 'hotspot', 'delimitation']
+word: native .. neighbors: ['rubus', 'fruits', 'drivers', 'seeds', 'invasion', 'speciose', 'severity', 'invasive', 'correction', 'phytochemical', 'assemblage', 'visiting', 'antioxidants', 'disturbance', 'endemism', 'biodiversity', 'hotspot', 'mammal', 'plant', 'functional']
+word: been .. neighbors: ['has', 'have', 'extensively', 'pencil', 'overlooked', 'rapidly', 'successfully', 'numerous', 'funding', 'shown', 'few', 'proven', 'recently', 'gained', 'impacted', 'nevertheless', 'recent', 'brought', 'benefited', 'topic']
+word: available .. neighbors: ['no', 'timely', 'portuguese', 'official', 'discharge', 'freely', 'deficient', 'material', 'unusual', 'permissions', 'permitted', 'peer', 'unfortunately', 'update', 'suspected', 'campaigns', 'nc', 'gaps', 'needed', 'call']
+word: composition .. neighbors: ['assemblage', 'assemblages', 'fatty', 'nutrient', 'phytochemical', 'turnover', 'carotenoid', 'vegetation', 'nutritional', 'phenolic', 'lipid', 'disturbance', 'depending', 'explaining', 'abundances', 'stream', 'gradients', 'glaciers', 'humid', 'trophic']
+word: described .. neighbors: ['illustrated', 'illustrations', 'specimen', 'mainland', 'department', 'herein', 'magnolia', 'genus', 'unnamed', 'rubus', 'nov', 'name', 'lowlands', 'synonym', 'synonyms', 'holotype', 'notes', 'diversified', 'speciose', 'belong']
+word: examined .. neighbors: ['mediating', 'biogeographical', 'measured', 'varying', 'neither', 'searched', 'thirteen', 'subset', 'intra', 'sampled', 'separately', 'morphometrics', 'interspecific', 'administered', 'examining', 'journals', 'exact', 'top', 'investigates', 'differed']
+Topic 6 .. Time: 2 ===> ['record', 'outcome', 'population', 'related', 'presented', 'reserved', 'well', 'family', 'being', 'primary']
+Visualize word embeddings ...
+word: record .. neighbors: ['flora', 'southeast', 'west', 'adds', 'illustrated', 'rubus', 'cordillera', 'photographs', 'southwestern', 'unusual', 'mainland', 'checklist', 'holotype', 'photographic', 'paul', 'magnolia', 'illustrations', 'department', 'southeastern', 'french']
+word: outcome .. neighbors: ['onset', 'deficiencies', 'adjusting', 'outpatient', 'hospitalized', 'retrospective', 'complications', 'comorbidities', 'woman', 'pharmacological', 'specified', 'stay', 'proportional', 'accounted', 'mood', 'symptom', 'tumor', 'duration', 'days', 'hazards']
+word: population .. neighbors: ['prospective', 'individuals', 'hypertension', 'poorest', 'populations', 'periods', 'hospitalization', 'analysing', 'nutrition', 'mother', 'ecuadorians', 'genetic', 'prevalence', 'styles', 'needs', 'sociodemographic', 'inc', 'sons', 'basel', 'gmbh']
+word: related .. neighbors: ['closely', 'positively', 'correlated', 'concerning', 'interactions', 'unrelated', 'clearly', 'negatively', 'associated', 'demographics', 'seems', 'tackle', 'addressed', 'via', 'stressors', 'multidisciplinary', 'behalf', 'basel', 'multidimensional', 'http']
+word: presented .. neighbors: ['formula', 'tables', 'extensions', 'interesting', 'simpson', 'graphs', 'yields', 'finite', 'generalized', 'topology', 'specified', 'completed', 'zero', 'valued', 'auxiliary', 'anatomy', 'differentiable', 'details', 'lowest', 'symmetry']
+word: reserved .. neighbors: ['rights', 'all', 'universidad', 'politecnica', 'brasileira', 'facultad', 'nacional', 'autonoma', 'fundine', 'salesiana', 'instituto', 'publicaciones', 'catolica', 'escuela', 'medicas', 'simon', 'neurologica', 'habana', 'difusion', 'ciencias']
+word: well .. neighbors: ['as', 'being', 'rejection', 'impacting', 'mediating', 'subjective', 'namely', 'weaknesses', 'poverty', 'distress', 'feelings', 'evidenced', 'clearly', 'gave', 'dysfunction', 'indicator', 'supported', 'attributes', 'moderately', 'auxiliary']
+word: family .. neighbors: ['functioning', 'functionality', 'belong', 'moderately', 'placement', 'drawn', 'deterioration', 'subfamilies', 'independently', 'members', 'abundant', 'predominantly', 'genus', 'member', 'prevalent', 'dysfunction', 'postgraduate', 'medicas', 'coexistence', 'infect']
+word: being .. neighbors: ['well', 'psychological', 'subjective', 'feelings', 'dysfunction', 'psychosocial', 'distress', 'solely', 'moderately', 'insomnia', 'impacting', 'mediating', 'god', 'mothers', 'themes', 'satisfaction', 'anxiety', 'woman', 'uncertainty', 'parents']
+word: primary .. neighbors: ['secondary', 'care', 'hospitalization', 'encouraging', 'childhood', 'vital', 'outcome', 'proportional', 'reductions', 'retrospective', 'admissions', 'binomial', 'productivity', 'outpatient', 'adjusted', 'signs', 'february', 'avoiding', 'determinants', 'hazards']
+Topic 6 .. Time: 4 ===> ['able', 'might', 'infer', 'local', 'incomplete', 'representing', 'semi', 'barriers', 'questions', 'where']
+Visualize word embeddings ...
+word: able .. neighbors: ['grow', 'voice', 'distinguished', 'simulate', 'properly', 'treat', 'offline', 'feel', 'biochemical', 'stimuli', 'filtration', 'easily', 'answers', 'efficiently', 'colored', 'desire', 'prepare', 'select', 'resolve', 'recognize']
+word: might .. neighbors: ['prolonged', 'hope', 'arise', 'coexistence', 'reproductive', 'unexpected', 'cannot', 'cope', 'nevertheless', 'indeed', 'possess', 'seem', 'disturbances', 'tends', 'rarely', 'routines', 'extreme', 'spiritual', 'feelings', 'raising']
+word: infer .. neighbors: ['calibrated', 'mitogenomic', 'recordings', 'boundaries', 'hz', 'assembled', 'interpreted', 'otus', 'leaving', 'simulate', 'delimited', 'spatio', 'lastly', 'filters', 'boana', 'unable', 'nearby', 'inferred', 'bayesian', 'codes']
+word: local .. neighbors: ['drivers', 'displacement', 'regional', 'turnover', 'concludes', 'niche', 'conserve', 'rasmussen', 'cotopaxi', 'realities', 'volcanoes', 'landscape', 'communities', 'offering', 'warming', 'integrate', 'physically', 'limitation', 'opportunities', 'parameter']
+word: incomplete .. neighbors: ['lacks', 'presumably', 'unnamed', 'insufficient', 'estimations', 'leaving', 'detail', 'putative', 'monophyly', 'picture', 'signatures', 'clarify', 'hypothesize', 'monophyletic', 'subset', 'speciose', 'abiotic', 'intraspecific', 'morphologically', 'cryptic']
+word: representing .. neighbors: ['discrete', 'dtus', 'units', 'accounted', 'poorest', 'categorized', 'frequencies', 'infected', 'tci', 'standardized', 'typing', 'equivalent', 'delimited', 'grid', 'fragment', 'genbank', 'bayesian', 'conjunction', 'nine', 'comprising']
+word: semi .. neighbors: ['complemented', 'interviews', 'structured', 'interview', 'heads', 'convenience', 'interviewed', 'collect', 'saturation', 'probabilistic', 'workshops', 'colaizzi', 'participant', 'stratified', 'experiments', 'coding', 'morphometrics', 'agile', 'aquatic', 'sequential']
+word: barriers .. neighbors: ['themes', 'contextual', 'reconstruction', 'ensures', 'spread', 'emphasizing', 'prevent', 'fidelity', 'interference', 'spiritual', 'infestation', 'isolation', 'referral', 'prolonged', 'ultimately', 'allopatric', 'visualization', 'stakeholders', 'messages', 'limitation']
+word: questions .. neighbors: ['answer', 'likert', 'asked', 'topics', 'ended', 'usefulness', 'collect', 'responded', 'choice', 'know', 'boundaries', 'virtually', 'coding', 'papers', 'involve', 'mediating', 'stressors', 'sections', 'feelings', 'workshops']
+word: where .. neighbors: ['seasonally', 'connectivity', 'sub', 'select', 'flexible', 'everything', 'scope', 'seem', 'hope', 'participant', 'landscapes', 'zones', 'urbanization', 'opened', 'mountain', 'too', 'kind', 'far', 'going', 'located']
+Topic 7 .. Time: 0 ===> ['making', 'adapt', 'interference', 'did', 'generates', 'receive', 'management', 'great', 'because', 'association']
+Visualize word embeddings ...
+word: making .. neighbors: ['decision', 'conscious', 'helps', 'decisions', 'intrinsic', 'makers', 'correction', 'restrictions', 'lies', 'suggestions', 'choice', 'regulating', 'uncertainty', 'competitive', 'acting', 'properly', 'emotions', 'flexibility', 'optimizing', 'verbal']
+word: adapt .. neighbors: ['modality', 'competitive', 'routines', 'feel', 'conserve', 'constantly', 'adapting', 'keep', 'prompt', 'appearance', 'modify', 'seek', 'tolerance', 'sharing', 'forced', 'complicated', 'objectives', 'dominance', 'implication', 'evolving']
+word: interference .. neighbors: ['secure', 'vulnerabilities', 'utilize', 'impose', 'interests', 'sympatric', 'observe', 'weak', 'sound', 'share', 'privacy', 'reproductive', 'communications', 'fall', 'allopatric', 'immune', 'acting', 'behavioural', 'argues', 'biotic']
+word: did .. neighbors: ['not', 'none', 'receive', 'differ', 'does', 'purchase', 'permissible', 'exceeding', 'reduces', 'attributed', 'minimum', 'latitude', 'comply', 'remained', 'predominated', 'maximum', 'exceeded', 'observe', 'behavioural', 'money']
+word: generates .. neighbors: ['suffering', 'trigger', 'suffers', 'alterations', 'depend', 'damage', 'raise', 'emotions', 'affectation', 'lies', 'car', 'feelings', 'flexible', 'happens', 'injuries', 'minimize', 'brain', 'failures', 'agency', 'explains']
+word: receive .. neighbors: ['happens', 'keep', 'properly', 'feel', 'handling', 'comply', 'supervision', 'prompt', 'providers', 'getting', 'too', 'altering', 'ensures', 'necessarily', 'doctors', 'raise', 'suffer', 'routines', 'reduces', 'option']
+word: management .. neighbors: ['plans', 'waste', 'pediatric', 'minimize', 'empowerment', 'proper', 'farms', 'sanitation', 'suggestions', 'guiding', 'systemic', 'profitability', 'services', 'cattle', 'committed', 'disaster', 'service', 'makers', 'recommendations', 'impacting']
+word: great .. neighbors: ['getting', 'brought', 'advancements', 'renewable', 'interest', 'evolving', 'deforestation', 'corpus', 'describes', 'option', 'francis', 'challenge', 'harnessing', 'faced', 'pencil', 'intelligent', 'era', 'connection', 'seek', 'clinician']
+word: because .. neighbors: ['cannot', 'possess', 'overlooked', 'partially', 'usually', 'maintain', 'necessarily', 'contain', 'hope', 'nonetheless', 'occupy', 'plasticity', 'comply', 'far', 'they', 'typically', 'latitude', 'come', 'too', 'receive']
+word: association .. neighbors: ['associations', 'regression', 'portuguese', 'statistically', 'intake', 'odds', 'poisson', 'pearson', 'ethnicity', 'stronger', 'stratified', 'correlation', 'chi', 'relationship', 'alone', 'partly', 'nc', 'pond', 'abuse', 'investigate']
+Topic 7 .. Time: 2 ===> ['natural', 'modified', 'field', 'against', 'latin', 'boron', 'diagnosed', 'var', 'diamond', 'literature']
+Visualize word embeddings ...
+word: natural .. neighbors: ['sciences', 'antioxidants', 'history', 'harnessing', 'museum', 'studying', 'inspired', 'light', 'dyes', 'publishing', 'footprint', 'nut', 'latitude', 'preservation', 'carotenoid', 'gas', 'overlooked', 'museums', 'agriculture', 'friendly']
+word: modified .. neighbors: ['electrode', 'gc', 'glassy', 'nanotubes', 'titanium', 'boron', 'peroxide', 'functionalized', 'fcnts', 'diamond', 'tio', 'doped', 'hydrogen', 'dioxide', 'hrp', 'electrodes', 'deposition', 'bare', 'gel', 'glucose']
+word: field .. neighbors: ['collaborative', 'advancements', 'developments', 'inquiry', 'classic', 'genomic', 'engagement', 'recurring', 'sciences', 'enrich', 'conduct', 'semi', 'applications', 'topics', 'discipline', 'transformed', 'inclusive', 'peoples', 'experiences', 'ongoing']
+word: against .. neighbors: ['antifungal', 'albicans', 'staphylococcus', 'aureus', 'innate', 'belief', 'mic', 'mammalian', 'vaccines', 'cytotoxicity', 'docking', 'antiviral', 'vaccination', 'pathogenic', 'antibacterial', 'escherichia', 'protection', 'mexicana', 'conspiracy', 'vitro']
+word: latin .. neighbors: ['american', 'america', 'caribbean', 'guatemala', 'salvador', 'paraguay', 'cuba', 'mexico', 'argentina', 'countries', 'tv', 'nations', 'uruguay', 'ethnicity', 'conspiracy', 'drama', 'speaking', 'italy', 'fear', 'ecuadorians']
+word: boron .. neighbors: ['diamond', 'doped', 'photoanode', 'titanium', 'glassy', 'nanotubes', 'peroxide', 'bdd', 'hydrogen', 'tio', 'functionalized', 'oxide', 'dioxide', 'electrodes', 'electrode', 'anode', 'bare', 'oxidation', 'pulse', 'deposition']
+word: diagnosed .. neighbors: ['admitted', 'hospitalized', 'definitive', 'mellitus', 'tomography', 'whom', 'chosen', 'retrospective', 'interviewed', 'morphologically', 'lesions', 'presentation', 'patients', 'attended', 'hospitals', 'admissions', 'paraguay', 'formal', 'thirty', 'pneumonia']
+word: var .. neighbors: ['fungus', 'polymorphism', 'relatedness', 'cytb', 'exon', 'sequenced', 'east', 'adds', 'genbank', 'bolivian', 'documenting', 'ortiz', 'chromosome', 'locality', 'hemiptera', 'locus', 'snake', 'cytochrome', 'shield', 'wild']
+word: diamond .. neighbors: ['boron', 'photoanode', 'doped', 'titanium', 'nanotubes', 'bdd', 'glassy', 'peroxide', 'hydrogen', 'tio', 'functionalized', 'oxide', 'dioxide', 'anode', 'electrode', 'electrodes', 'bare', 'oxidation', 'deposition', 'pulse']
+word: literature .. neighbors: ['review', 'systematic', 'peer', 'reviews', 'pubmed', 'reviewed', 'prisma', 'journals', 'bibliographic', 'portuguese', 'scielo', 'cybersecurity', 'meta', 'reporting', 'developments', 'scholar', 'inquiry', 'lacks', 'existing', 'integrative']
+Topic 7 .. Time: 4 ===> ['remote', 'management', 'interaction', 'infrasound', 'especially', 'before', 'considered', 'practices', 'clear', 'pandemic']
+Visualize word embeddings ...
+word: remote .. neighbors: ['sensing', 'connectivity', 'puce', 'monitoring', 'defining', 'poses', 'campus', 'intelligent', 'semester', 'college', 'wireless', 'telemedicine', 'iot', 'integrating', 'develops', 'faces', 'things', 'emergency', 'vital', 'track']
+word: management .. neighbors: ['plans', 'waste', 'pediatric', 'minimize', 'empowerment', 'proper', 'farms', 'sanitation', 'suggestions', 'guiding', 'systemic', 'profitability', 'services', 'cattle', 'committed', 'disaster', 'service', 'makers', 'recommendations', 'impacting']
+word: interaction .. neighbors: ['solved', 'docking', 'creating', 'interacting', 'protein', 'ease', 'get', 'interact', 'etc', 'determining', 'craft', 'video', 'formed', 'insight', 'became', 'reactivity', 'stimulate', 'path', 'harnessing', 'lies']
+word: infrasound .. neighbors: ['eruption', 'volcano', 'volcanoes', 'nearby', 'hz', 'atmosphere', 'frequencies', 'lava', 'volcanic', 'contain', 'locate', 'sierra', 'acoustic', 'recordings', 'array', 'atmospheric', 'flows', 'expand', 'distances', 'mid']
+word: especially .. neighbors: ['uncertainty', 'deterioration', 'specialists', 'deficient', 'hydroxyl', 'particularly', 'ubiquitous', 'warm', 'extinction', 'protect', 'challenge', 'outbreaks', 'tropics', 'decreasing', 'distancing', 'hotspot', 'online', 'phenomenological', 'bolaos', 'london']
+word: before .. neighbors: ['after', 'conducting', 'pilot', 'semester', 'college', 'july', 'puce', 'answers', 'pre', 'sessions', 'student', 'quasi', 'random', 'outbreak', 'formation', 'june', 'dispersals', 'establishes', 'glacial', 'pliocene']
+word: considered .. neighbors: ['protect', 'should', 'renewable', 'too', 'be', 'offline', 'option', 'viable', 'svm', 'stated', 'coming', 'disproportionately', 'entrepreneurship', 'attribution', 'tschilas', 'gruyter', 'reproduction', 'rodrguez', 'online', 'employer']
+word: practices .. neighbors: ['desire', 'youth', 'adoption', 'binomial', 'attitudes', 'handling', 'demographics', 'prevention', 'laws', 'directed', 'recommended', 'farmers', 'toward', 'conflicts', 'livestock', 'infestation', 'reflect', 'ecuadorians', 'norms', 'outbreak']
+word: clear .. neighbors: ['picture', 'freely', 'commitment', 'differentiation', 'extreme', 'unexpected', 'accurate', 'emphasize', 'ctmax', 'mtdna', 'markers', 'diurnal', 'deficient', 'incorporate', 'exist', 'enough', 'scattered', 'educators', 'parallel', 'lastly']
+word: pandemic .. neighbors: ['covid', 'confinement', 'distancing', 'coronavirus', 'brought', 'lockdown', 'outbreak', 'ict', 'modality', 'crisis', 'declared', 'symptom', 'impacted', 'during', 'forced', 'isolation', 'sars', 'changed', 'icts', 'depressive']
+Topic 8 .. Time: 0 ===> ['solid', 'infrasound', 'activity', 'water', 'soil', 'companies', 'no', 'population', 'waste', 'over']
+Visualize word embeddings ...
+word: solid .. neighbors: ['liquid', 'circular', 'cubic', 'activated', 'redox', 'synthetized', 'footprint', 'ion', 'sanitary', 'geometry', 'synthesized', 'textile', 'equipped', 'xrd', 'dispersive', 'mol', 'gas', 'spectrometry', 'mineralization', 'wt']
+word: infrasound .. neighbors: ['eruption', 'volcano', 'volcanoes', 'nearby', 'hz', 'atmosphere', 'frequencies', 'lava', 'volcanic', 'contain', 'locate', 'sierra', 'acoustic', 'recordings', 'array', 'atmospheric', 'flows', 'expand', 'distances', 'mid']
+word: activity .. neighbors: ['antioxidant', 'anticancer', 'mic', 'antifungal', 'albicans', 'docking', 'staphylococcus', 'closer', 'aureus', 'inhibitory', 'nocturnal', 'displayed', 'nh', 'lesser', 'oxidant', 'promise', 'chemically', 'sedentary', 'escherichia', 'diurnal']
+word: water .. neighbors: ['drinking', 'wastewater', 'sanitation', 'contaminated', 'heavy', 'contaminants', 'safe', 'esmeraldas', 'ecosystems', 'effluents', 'waters', 'supply', 'soluble', 'turbidity', 'colorimetric', 'industrial', 'pollution', 'metals', 'nitrogen', 'clean']
+word: soil .. neighbors: ['nitrogen', 'moisture', 'fiber', 'nutrient', 'soils', 'dry', 'latitude', 'alpine', 'determines', 'temperate', 'turnover', 'strength', 'abundances', 'ratios', 'physicochemical', 'diameter', 'canopy', 'subjected', 'fire', 'decomposition']
+word: companies .. neighbors: ['pls', 'profitability', 'manufacturing', 'restrictions', 'customers', 'assets', 'commerce', 'pharmaceutical', 'committed', 'twitter', 'company', 'sem', 'financial', 'sector', 'tecnologias', 'automate', 'iberica', 'informacao', 'customer', 'foundations']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+word: population .. neighbors: ['prospective', 'individuals', 'hypertension', 'poorest', 'populations', 'periods', 'hospitalization', 'analysing', 'nutrition', 'mother', 'ecuadorians', 'genetic', 'prevalence', 'styles', 'needs', 'sociodemographic', 'inc', 'sons', 'basel', 'gmbh']
+word: waste .. neighbors: ['landfills', 'usage', 'plans', 'circular', 'sanitary', 'raw', 'animal', 'farms', 'activated', 'footprint', 'harnessing', 'combat', 'management', 'prepare', 'livestock', 'dyes', 'friendly', 'depending', 'fewer', 'pieces']
+word: over .. neighbors: ['decades', 'sheet', 'past', 'relating', 'period', 'forecast', 'sets', 'comprehend', 'nationwide', 'autonomous', 'month', 'younger', 'atmosphere', 'half', 'similarly', 'efficiencies', 'reactivity', 'reactions', 'nearly', 'municipalities']
+Topic 8 .. Time: 2 ===> ['between', 'not', 'explore', 'learning', 'using', 'had', 'when', 'present', 'whether', 'if']
+Visualize word embeddings ...
+word: between .. neighbors: ['relationship', 'correlation', 'pearson', 'correlations', 'ethnic', 'observe', 'regulated', 'anova', 'mediating', 'weak', 'minimum', 'statistically', 'differed', 'chi', 'whom', 'strong', 'progressive', 'ranged', 'differences', 'structuring']
+word: not .. neighbors: ['did', 'does', 'do', 'only', 'but', 'receive', 'comply', 'enough', 'necessarily', 'none', 'completely', 'always', 'latitude', 'rarely', 'happens', 'appeared', 'jobs', 'consumers', 'meet', 'harmful']
+word: explore .. neighbors: ['investigate', 'analyse', 'pearson', 'boundaries', 'objectives', 'implication', 'examines', 'aimed', 'compares', 'biogeographical', 'compare', 'understand', 'identify', 'examine', 'analyze', 'contributing', 'applies', 'mediating', 'assesses', 'assess']
+word: learning .. neighbors: ['mathematics', 'machine', 'teaching', 'motivation', 'customer', 'pedagogical', 'teacher', 'virtual', 'taught', 'schooling', 'meaningful', 'curriculum', 'adapting', 'curricula', 'augmented', 'interested', 'usefulness', 'discipline', 'skills', 'novelty']
+word: using .. neighbors: ['employing', 'fitted', 'excel', 'weighted', 'multivariate', 'bivariate', 'bayesian', 'calculate', 'applying', 'python', 'morphometrics', 'markov', 'stratified', 'crisp', 'processed', 'parallel', 'yields', 'performed', 'equipped', 'colorimetric']
+word: had .. neighbors: ['fewer', 'odds', 'forced', 'completed', 'ng', 'tendency', 'poorest', 'predominated', 'stronger', 'positive', 'lowest', 'equal', 'moderate', 'facilities', 'responded', 'percent', 'belonged', 'girls', 'respondents', 'demographics']
+word: when .. neighbors: ['evident', 'receive', 'comparing', 'moment', 'task', 'zero', 'avoiding', 'acm', 'tschilas', 'entrepreneurship', 'reproduction', 'pramo', 'commons', 'gruyter', 'iop', 'politcnica', 'photoelectrocatalysis', 'phenomenological', 'conceptualization', 'permits']
+word: present .. neighbors: ['add', 'presented', 'naturally', 'interdisciplinary', 'verlag', 'https', 'conceptualization', 'commons', 'disproportionately', 'len', 'licensee', 'cndor', 'neuropsychological', 'artculo', 'gastrointestinal', 'garca', 'rodrguez', 'multidisciplinary', 'online', 'multidimensional']
+word: whether .. neighbors: ['unclear', 'parent', 'differ', 'visiting', 'occupancy', 'alter', 'presumably', 'answer', 'nevertheless', 'disparity', 'investigate', 'neotropics', 'carefully', 'rodent', 'examine', 'assemblage', 'fall', 'asked', 'globally', 'relate']
+word: if .. neighbors: ['editor', 'applicable', 'properly', 'happens', 'extraordinary', 'too', 'receive', 'curriculum', 'true', 'routines', 'instance', 'holds', 'attempts', 'clinician', 'whether', 'giving', 'themselves', 'purchase', 'willingness', 'impose']
+Topic 8 .. Time: 4 ===> ['promotes', 'middle', 'some', 'rich', 'covered', 'hand', 'distinguished', 'stages', 'transmission', 'active']
+Visualize word embeddings ...
+word: promotes .. neighbors: ['sedentary', 'integrating', 'hinders', 'personalized', 'engagement', 'ensuring', 'deployed', 'messages', 'looking', 'maximize', 'equitable', 'committed', 'ensures', 'facilitated', 'investment', 'engaging', 'fall', 'channels', 'acm', 'engage']
+word: middle .. neighbors: ['income', 'east', 'tv', 'nations', 'faces', 'caribbean', 'grade', 'deprived', 'united', 'countries', 'targeting', 'postgraduate', 'changed', 'salvador', 'guatemala', 'paraguay', 'households', 'safe', 'uruguay', 'basin']
+word: some .. neighbors: ['generalize', 'midpoint', 'twice', 'certain', 'riemann', 'integrals', 'differentiable', 'derive', 'simpson', 'auxiliary', 'hermite', 'identities', 'special', 'hadamard', 'calculus', 'conformable', 'ostrowski', 'inequalities', 'derivatives', 'detail']
+word: rich .. neighbors: ['carotenoids', 'foods', 'larvae', 'apparent', 'subfamilies', 'endemism', 'unlike', 'speciose', 'exists', 'fatty', 'holds', 'fruits', 'lipid', 'unnamed', 'carotenoid', 'fungi', 'anuran', 'ingredients', 'vertebrate', 'occurs']
+word: covered .. neighbors: ['neck', 'tubercles', 'smaller', 'lacking', 'dorsal', 'conspicuous', 'unaffected', 'posterior', 'except', 'males', 'specialists', 'tail', 'absent', 'occupied', 'transverse', 'declined', 'head', 'jean', 'spine', 'marks']
+word: hand .. neighbors: ['other', 'shortcomings', 'helps', 'automate', 'dialogue', 'tends', 'offline', 'vision', 'acceptable', 'scope', 'chosen', 'turn', 'novelty', 'brings', 'benefited', 'concept', 'employment', 'originality', 'differed', 'normative']
+word: distinguished .. neighbors: ['congeners', 'distinctive', 'dorsal', 'conspicuous', 'enlarged', 'lacking', 'tubercles', 'differs', 'morphologically', 'easily', 'nov', 'differentiated', 'coloration', 'snout', 'slopes', 'sister', 'characters', 'forming', 'neck', 'genetically']
+word: stages .. neighbors: ['bugs', 'photoanode', 'cruzi', 'divided', 'plasmodium', 'falciparum', 'mexicana', 'trypanosoma', 'agile', 'mammalian', 'iii', 'polymerase', 'transcribed', 'administered', 'females', 'classroom', 'early', 'eggs', 'loja', 'sub']
+word: transmission .. neighbors: ['tem', 'microscopy', 'causative', 'electron', 'falciparum', 'outbreak', 'targeting', 'elimination', 'malaria', 'fourier', 'sylvatic', 'proliferation', 'plasmodium', 'vector', 'mosquitoes', 'oro', 'outbreaks', 'infrared', 'diffraction', 'meal']
+word: active .. neighbors: ['mobility', 'fidelity', 'ingredients', 'promoting', 'towards', 'school', 'radicals', 'amino', 'sedentary', 'hydroxyl', 'estimating', 'physically', 'peptide', 'methodologies', 'pivotal', 'video', 'oral', 'iterative', 'motivate', 'driver']
+Topic 9 .. Time: 0 ===> ['reflecting', 'individuals', 'demographic', 'contributions', 'addition', 'amazonian', 'paper', 'ecuador', 'traditional', 'date']
+Visualize word embeddings ...
+word: reflecting .. neighbors: ['brings', 'follow', 'lacks', 'possibly', 'tract', 'picture', 'allopatric', 'speciation', 'promoted', 'biogeographic', 'episodes', 'depend', 'impacting', 'disparity', 'intraspecific', 'differ', 'partly', 'dispersals', 'gruyter', 'yasun']
+word: individuals .. neighbors: ['completed', 'older', 'captured', 'equal', 'poorest', 'nymphs', 'specialists', 'ng', 'demographics', 'tendency', 'subjects', 'dtus', 'isolated', 'comprised', 'those', 'forced', 'fewer', 'seedlings', 'manual', 'participated']
+word: demographic .. neighbors: ['turnover', 'demographics', 'categorical', 'structuring', 'explaining', 'socioeconomic', 'socio', 'trait', 'binomial', 'stratified', 'predicts', 'depressive', 'predictors', 'mediating', 'trade', 'differed', 'retrospective', 'grouped', 'responded', 'standardized']
+word: contributions .. neighbors: ['journals', 'peoples', 'disciplines', 'topic', 'keywords', 'documents', 'francis', 'societal', 'articles', 'topics', 'texts', 'recurring', 'collaboration', 'medicine', 'territory', 'inclusion', 'reviewed', 'crime', 'matter', 'brings']
+word: addition .. neighbors: ['replacement', 'showing', 'know', 'extracted', 'indices', 'interviewed', 'studying', 'gallic', 'fibers', 'helps', 'stability', 'proven', 'weight', 'differentiate', 'pramo', 'permits', 'lpez', 'gonzlez', 'sociodemographic', 'cambridge']
+word: amazonian .. neighbors: ['foothills', 'lowlands', 'rainforest', 'amazonia', 'dispersals', 'miocene', 'diversification', 'endemism', 'lowland', 'rain', 'western', 'ancient', 'west', 'guiana', 'anura', 'delimited', 'cordillera', 'pliocene', 'biogeographic', 'shield']
+word: paper .. neighbors: ['introduces', 'defining', 'calculus', 'traveling', 'introduce', 'hermite', 'ostrowski', 'intends', 'pencil', 'intelligent', 'cutting', 'discusses', 'prototype', 'applies', 'examines', 'hadamard', 'describes', 'focuses', 'discipline', 'proposes']
+word: ecuador .. neighbors: ['morona', 'carchi', 'southern', 'peru', 'flora', 'provinces', 'highlands', 'santo', 'chimborazo', 'province', 'instituto', 'colombia', 'slope', 'chile', 'domingo', 'san', 'southeast', 'april', 'southwestern', 'canton']
+word: traditional .. neighbors: ['homes', 'specialization', 'replace', 'medicinal', 'simulations', 'highlands', 'foods', 'provincial', 'offer', 'seek', 'comfort', 'persistence', 'pivotal', 'adopted', 'peoples', 'acting', 'medicine', 'demands', 'kichwa', 'coexist']
+word: date .. neighbors: ['vertebrates', 'expanded', 'opened', 'mainland', 'gray', 'deficient', 'entire', 'mitogenomic', 'unknown', 'resolved', 'locally', 'megadiverse', 'licensee', 'sociodemographic', 'len', 'catlica', 'llc', 'employer', 'characterization', 'chronoamperometry']
+Topic 9 .. Time: 2 ===> ['side', 'production', 'vaccines', 'development', 'full', 'never', 'record', 'reconstruction', 'represent', 'would']
+Visualize word embeddings ...
+word: side .. neighbors: ['dose', 'otherwise', 'predominantly', 'parasites', 'exercise', 'creates', 'symmetry', 'variants', 'false', 'kind', 'minor', 'wt', 'coordinates', 'publishing', 'riemann', 'assay', 'composite', 'depicted', 'prove', 'comparison']
+word: production .. neighbors: ['greenhouse', 'landfills', 'crops', 'polymer', 'milk', 'cotopaxi', 'quantity', 'rasmussen', 'profitability', 'livestock', 'dedicated', 'farms', 'craft', 'electricity', 'farm', 'fossil', 'chain', 'cutting', 'renewable', 'industries']
+word: vaccines .. neighbors: ['conspiracy', 'belief', 'beliefs', 'vaccine', 'acceptance', 'intention', 'fear', 'governments', 'vaccination', 'covid', 'caycho', 'theories', 'nations', 'mandatory', 'preventive', 'trust', 'rejection', 'targets', 'constructs', 'guatemala']
+word: development .. neighbors: ['iplus', 'sustainable', 'scrum', 'skills', 'intellectual', 'align', 'motivate', 'fostering', 'serious', 'game', 'agile', 'graphic', 'profit', 'competitiveness', 'progress', 'cognitive', 'pedagogical', 'ease', 'frameworks', 'icts']
+word: full .. neighbors: ['checklist', 'responded', 'calibrated', 'orders', 'manage', 'member', 'subspecies', 'bp', 'separate', 'synonyms', 'hard', 'sections', 'sister', 'lost', 'classify', 'classified', 'perform', 'megadiverse', 'coi', 'assessments']
+word: never .. neighbors: ['pr', 'money', 'speaking', 'video', 'solved', 'helped', 'her', 'conduct', 'reviews', 'curricula', 'outstanding', 'pharmacological', 'licensee', 'sociodemographic', 'photoelectrocatalysis', 'martnez', 'iop', 'artculo', 'disproportionately', 'wiley']
+word: record .. neighbors: ['flora', 'southeast', 'west', 'adds', 'illustrated', 'rubus', 'cordillera', 'photographs', 'southwestern', 'unusual', 'mainland', 'checklist', 'holotype', 'photographic', 'paul', 'magnolia', 'illustrations', 'department', 'southeastern', 'french']
+word: reconstruction .. neighbors: ['ancestral', 'continued', 'incorporates', 'agile', 'home', 'reconstruct', 'resolved', 'diverged', 'calibrated', 'subsequent', 'protect', 'endemism', 'foothills', 'bugs', 'locus', 'corresponds', 'broadly', 'participatory', 'barriers', 'mitogenomic']
+word: represent .. neighbors: ['pose', 'uncommon', 'ancient', 'continued', 'farming', 'profit', 'emphasized', 'serious', 'engaging', 'constitute', 'chinai', 'unfortunately', 'expanded', 'sometimes', 'subspecies', 'naturally', 'permissible', 'periodicals', 'politcnica', 'transdisciplinary']
+word: would .. neighbors: ['tends', 'happens', 'economically', 'provincial', 'electricity', 'seem', 'guarantee', 'expected', 'tourists', 'investigations', 'partly', 'behind', 'could', 'allow', 'impacting', 'dietary', 'alternatives', 'decreases', 'benefit', 'academy']
+Topic 9 .. Time: 4 ===> ['complementary', 'including', 'elements', 'pb', 'integration', 'requires', 'attention', 'might', 'reaction', 'highly']
+Visualize word embeddings ...
+word: complementary .. neighbors: ['ethnic', 'feeding', 'mothers', 'aspect', 'empowerment', 'governance', 'dual', 'person', 'disaster', 'socialization', 'elsevier', 'section', 'cndor', 'unrestricted', 'licensee', 'london', 'catlica', 'llc', 'verlag', 'pramo']
+word: including .. neighbors: ['largely', 'displaced', 'combination', 'binding', 'weak', 'facilitated', 'geography', 'fewer', 'employs', 'unique', 'rna', 'formed', 'putative', 'receptor', 'enable', 'geographically', 'descriptions', 'pte', 'martnez', 'credited']
+word: elements .. neighbors: ['incorporating', 'disadvantages', 'depicted', 'simulate', 'discipline', 'experiences', 'creative', 'discusses', 'electricity', 'augmented', 'icts', 'conception', 'discourse', 'organizational', 'principle', 'affective', 'motivate', 'classroom', 'controlled', 'emerge']
+word: pb .. neighbors: ['cadmium', 'cd', 'quantification', 'glassy', 'sold', 'electrode', 'gc', 'permissible', 'fcnts', 'functionalized', 'mercury', 'kg', 'reproducibility', 'heavy', 'exceeded', 'peroxide', 'tio', 'nanotubes', 'metals', 'consumers']
+word: integration .. neighbors: ['personalized', 'things', 'integrates', 'fidelity', 'ieee', 'combines', 'ip', 'simulation', 'capabilities', 'equipment', 'privacy', 'iot', 'pedagogical', 'normative', 'team', 'weaknesses', 'implementation', 'provincial', 'authorities', 'facilitated']
+word: requires .. neighbors: ['modifying', 'distancing', 'regular', 'integrates', 'rely', 'engineers', 'causative', 'infectious', 'requiring', 'zoonotic', 'funding', 'keep', 'implementing', 'modification', 'spread', 'prompt', 'autores', 'itself', 'initiatives', 'inherent']
+word: attention .. neighbors: ['deficit', 'stimulate', 'suffers', 'memory', 'flexibility', 'stimuli', 'receive', 'disorder', 'motivation', 'substance', 'flows', 'select', 'getting', 'innovations', 'clinician', 'socialization', 'verbal', 'supervision', 'substances', 'motor']
+word: might .. neighbors: ['prolonged', 'hope', 'arise', 'coexistence', 'reproductive', 'unexpected', 'cannot', 'cope', 'nevertheless', 'indeed', 'possess', 'seem', 'disturbances', 'tends', 'rarely', 'routines', 'extreme', 'spiritual', 'feelings', 'raising']
+word: reaction .. neighbors: ['polymerase', 'gel', 'chain', 'polymorphism', 'kinetics', 'starts', 'subjected', 'adsorption', 'pcr', 'plasma', 'colorimetric', 'ftir', 'recombination', 'cellular', 'assays', 'filtration', 'library', 'ion', 'xrd', 'reactivity']
+word: highly .. neighbors: ['distinct', 'subset', 'phenotypes', 'speciose', 'clinically', 'conserved', 'reactive', 'naturally', 'virulence', 'unnamed', 'genetically', 'differentiated', 'characterized', 'slow', 'assemblage', 'hypothesize', 'threatened', 'big', 'infecting', 'sensitive']
+Topic 10 .. Time: 0 ===> ['advanced', 'twitter', 'platform', 'visual', 'belonging', 'determine', 'themes', 'intercultural', 'work', 'structured']
+Visualize word embeddings ...
+word: advanced .. neighbors: ['accelerated', 'oxidation', 'fundamentals', 'phenotypes', 'industries', 'extensively', 'mineralization', 'efficiencies', 'conducting', 'instruments', 'wastewater', 'cod', 'desirable', 'fostering', 'anova', 'behind', 'effluents', 'facilitating', 'reactive', 'personalized']
+word: twitter .. neighbors: ['municipal', 'governmental', 'pls', 'accounts', 'citizen', 'positioning', 'constitutional', 'users', 'dialogue', 'accomplish', 'texts', 'meanings', 'crisp', 'answer', 'empowerment', 'politics', 'exercise', 'functionalities', 'intends', 'municipalities']
+word: platform .. neighbors: ['par', 'platforms', 'therapies', 'usability', 'inclusive', 'motivate', 'iplus', 'evaluations', 'accessibility', 'games', 'wcag', 'personalized', 'ensures', 'integrates', 'intellectual', 'ease', 'computers', 'disabilities', 'video', 'serious']
+word: visual .. neighbors: ['app', 'educators', 'objects', 'mobile', 'frameworks', 'photographs', 'interface', 'graphical', 'usefulness', 'comprehension', 'usability', 'course', 'developments', 'works', 'teacher', 'enrich', 'signaling', 'representation', 'photographic', 'deeper']
+word: belonging .. neighbors: ['predominated', 'morphologically', 'hundred', 'french', 'holotype', 'belonged', 'triatoma', 'carchi', 'bats', 'sequenced', 'belong', 'thirty', 'eight', 'guiana', 'subspecies', 'assigned', 'careers', 'admissions', 'tribe', 'virtually']
+word: determine .. neighbors: ['investigate', 'evaluate', 'analyzing', 'know', 'objectives', 'analyze', 'metropolitan', 'whether', 'sought', 'compare', 'quantify', 'forces', 'explore', 'determined', 'mercury', 'understand', 'carried', 'objective', 'knowing', 'assess']
+word: themes .. neighbors: ['philosophical', 'trust', 'contrary', 'profession', 'tackle', 'theories', 'constructs', 'discourse', 'emphasized', 'collaboration', 'transcendental', 'said', 'spiritual', 'guiding', 'argues', 'conception', 'concepts', 'influential', 'impacting', 'inquiry']
+word: intercultural .. neighbors: ['constitutional', 'phenomenology', 'transcendental', 'politics', 'said', 'dialogue', 'disciplines', 'justice', 'languages', 'exercise', 'attempts', 'philosophy', 'meanings', 'integrates', 'artistic', 'update', 'jean', 'argues', 'reflection', 'frameworks']
+word: work .. neighbors: ['creation', 'solved', 'novelty', 'engineering', 'sense', 'this', 'doing', 'bases', 'peroxide', 'update', 'save', 'try', 'motivate', 'distress', 'prove', 'value', 'supervision', 'accomplish', 'photoelectrocatalysis', 'attribution']
+word: structured .. neighbors: ['interview', 'colaizzi', 'complemented', 'collect', 'likert', 'semi', 'agile', 'stratified', 'probabilistic', 'interviewed', 'convenience', 'interviews', 'integrates', 'crisp', 'whom', 'archives', 'ended', 'engine', 'scrum', 'saturation']
+Topic 10 .. Time: 2 ===> ['capacity', 'questionnaire', 'sem', 'test', 'cytochrome', 'scale', 'employed', 'coi', 'dimensional', 'morphological']
+Visualize word embeddings ...
+word: capacity .. neighbors: ['antioxidant', 'calculation', 'extract', 'cyclic', 'peel', 'colorimetric', 'measured', 'phytochemical', 'sodium', 'measuring', 'voltammetry', 'cv', 'tem', 'particle', 'infrared', 'na', 'spectra', 'granular', 'pulse', 'matrices']
+word: questionnaire .. neighbors: ['likert', 'instrument', 'psychometric', 'questionnaires', 'unidimensional', 'depressive', 'item', 'collect', 'asked', 'administered', 'referral', 'whom', 'measuring', 'demographics', 'semester', 'completed', 'survey', 'cronbach', 'ecuadorians', 'measurement']
+word: sem .. neighbors: ['pls', 'xrd', 'dispersive', 'ftir', 'latent', 'fourier', 'equation', 'cyclic', 'correlational', 'scanning', 'microscopy', 'infrared', 'mediation', 'explanatory', 'cubic', 'diffraction', 'voltammetry', 'structural', 'profitability', 'tem']
+word: test .. neighbors: ['anova', 'chi', 'pearson', 'post', 'item', 'irt', 'administered', 'alignment', 'conducting', 'pre', 'mood', 'square', 'measurement', 'tests', 'asked', 'categorical', 'estimation', 'correlations', 'exact', 'consistency']
+word: cytochrome .. neighbors: ['coi', 'rrna', 'mitochondrial', 'morphometric', 'sequences', 'mitogenomic', 'locus', 'mtdna', 'concordance', 'nuclear', 'cytb', 'osteology', 'monophyly', 'exon', 'delimitation', 'nominal', 'otus', 'markers', 'bp', 'taxonomically']
+word: scale .. neighbors: ['consistency', 'rating', 'psychometric', 'likert', 'item', 'instrument', 'irt', 'unidimensional', 'assesses', 'convergent', 'unclear', 'whom', 'distress', 'differed', 'equivalence', 'measurement', 'inventory', 'scales', 'depression', 'virtually']
+word: employed .. neighbors: ['comprised', 'resonance', 'simulate', 'magnetic', 'concrete', 'anova', 'alongside', 'synthesis', 'spectrum', 'fitted', 'employs', 'determination', 'subjected', 'consisted', 'experiment', 'crisp', 'stratified', 'geometry', 'python', 'graphical']
+word: coi .. neighbors: ['cytochrome', 'mitochondrial', 'rrna', 'cytb', 'concordance', 'nuclear', 'morphometric', 'osteology', 'mitogenomic', 'mtdna', 'otus', 'delimitation', 'sequences', 'sequenced', 'taxonomically', 'phylogeny', 'putative', 'loci', 'markers', 'specimen']
+word: dimensional .. neighbors: ['traveling', 'shallow', 'alignment', 'wave', 'morphometric', 'employs', 'geometric', 'equation', 'waves', 'exact', 'incorporates', 'sheet', 'transformed', 'comprising', 'thorough', 'equations', 'pieces', 'modelling', 'cluster', 'oriented']
+word: morphological .. neighbors: ['morphometric', 'characters', 'delimitation', 'cytochrome', 'osteology', 'coi', 'monophyly', 'mtdna', 'junior', 'morphology', 'herein', 'affinities', 'putative', 'mitogenomic', 'mitochondrial', 'cryptic', 'geography', 'acoustic', 'boundaries', 'congeners']
+Topic 10 .. Time: 4 ===> ['presented', 'significant', 'along', 'cod', 'phases', 'based', 'current', 'addition', 'emerging', 'wastewater']
+Visualize word embeddings ...
+word: presented .. neighbors: ['formula', 'tables', 'extensions', 'interesting', 'simpson', 'graphs', 'yields', 'finite', 'generalized', 'topology', 'specified', 'completed', 'zero', 'valued', 'auxiliary', 'anatomy', 'differentiable', 'details', 'lowest', 'symmetry']
+word: significant .. neighbors: ['statistically', 'differences', 'correlation', 'anova', 'pearson', 'decrease', 'predictor', 'none', 'considerable', 'correlations', 'improvements', 'regard', 'weak', 'presenting', 'reduction', 'indicating', 'poses', 'characteristic', 'revealed', 'martnez']
+word: along .. neighbors: ['glaciers', 'gradient', 'disturbance', 'drive', 'gradients', 'equatorial', 'humid', 'foothills', 'latitudinal', 'goods', 'inhabiting', 'declined', 'elevational', 'thorough', 'seasonally', 'assemblages', 'abundance', 'canopy', 'coast', 'anthropogenic']
+word: cod .. neighbors: ['mineralization', 'pec', 'efficiencies', 'turbidity', 'oxygen', 'colorimetric', 'dyes', 'pollutants', 'anode', 'fundamentals', 'removal', 'wastewater', 'sensing', 'kinetic', 'effluents', 'sensors', 'textile', 'discoloration', 'min', 'electrodes']
+word: phases .. neighbors: ['creative', 'magnetic', 'reactivity', 'select', 'combines', 'develops', 'comprehend', 'baseline', 'duration', 'sequential', 'define', 'colorimetric', 'fourth', 'semester', 'bibliographic', 'subjected', 'documentary', 'continuous', 'go', 'starts']
+word: based .. neighbors: ['on', 'built', 'markov', 'documentary', 'incorporates', 'consisted', 'focuses', 'scrum', 'rely', 'complement', 'personality', 'proposal', 'combines', 'agile', 'recommendations', 'suggested', 'cytochrome', 'consisting', 'automate', 'focusing']
+word: current .. neighbors: ['densities', 'given', 'achieved', 'limit', 'ma', 'mitigate', 'scenario', 'behalf', 'neuropsychological', 'employer', 'credited', 'llc', 'chronoamperometry', 'uvvis', 'https', 'http', 'multidisciplinary', 'london', 'entrepreneurship', 'hermitehadamard']
+word: addition .. neighbors: ['replacement', 'showing', 'know', 'extracted', 'indices', 'interviewed', 'studying', 'gallic', 'fibers', 'helps', 'stability', 'proven', 'weight', 'differentiate', 'pramo', 'permits', 'lpez', 'gonzlez', 'sociodemographic', 'cambridge']
+word: emerging .. neighbors: ['contaminants', 'pollutants', 'summarizes', 'telemedicine', 'threat', 'artificial', 'cod', 'kichwa', 'pec', 'autores', 'americas', 'topics', 'heavy', 'ideal', 'concern', 'pollution', 'efficiencies', 'optimizing', 'medicinal', 'developments']
+word: wastewater .. neighbors: ['treatment', 'cod', 'pec', 'pollutants', 'fundamentals', 'efficiencies', 'effluents', 'mineralization', 'industrial', 'turbidity', 'boron', 'densities', 'textile', 'diamond', 'domestic', 'contaminated', 'oxide', 'footprint', 'dyes', 'colorimetric']
+Topic 11 .. Time: 0 ===> ['transport', 'sustainability', 'co', 'conditions', 'work', 'constitute', 'further', 'first', 'fashion', 'industry']
+Visualize word embeddings ...
+word: transport .. neighbors: ['break', 'bicycle', 'store', 'failures', 'limitation', 'stations', 'planet', 'engines', 'phenomena', 'continuity', 'sustain', 'instability', 'themselves', 'stated', 'greenhouse', 'save', 'channels', 'photovoltaic', 'offline', 'vehicle']
+word: sustainability .. neighbors: ['fashion', 'enterprises', 'telemedicine', 'businesses', 'farmers', 'tourist', 'goals', 'landfills', 'accessibility', 'economy', 'profitability', 'sector', 'governance', 'industry', 'integrates', 'strengthened', 'recurring', 'intelligence', 'farms', 'ensures']
+word: co .. neighbors: ['emissions', 'indirect', 'cubic', 'dioxide', 'fossil', 'footprint', 'composite', 'go', 'oh', 'counterparts', 'functionalized', 'polymer', 'gas', 'driver', 'ordinary', 'kg', 'farms', 'nanotubes', 'occurring', 'channels']
+word: conditions .. neighbors: ['housing', 'composite', 'humid', 'degraded', 'inadequate', 'controlled', 'bare', 'temperatures', 'cope', 'pilot', 'requiring', 'formulation', 'adapting', 'discoloration', 'raising', 'occupy', 'urbanization', 'oxidation', 'humidity', 'canopy']
+word: work .. neighbors: ['creation', 'solved', 'novelty', 'engineering', 'sense', 'this', 'doing', 'bases', 'peroxide', 'update', 'save', 'try', 'motivate', 'distress', 'prove', 'value', 'supervision', 'accomplish', 'photoelectrocatalysis', 'attribution']
+word: constitute .. neighbors: ['innate', 'naturally', 'peptides', 'proposals', 'frog', 'bright', 'granular', 'possess', 'store', 'foundations', 'call', 'scientists', 'volcanic', 'engineers', 'intends', 'prepare', 'involves', 'dissemination', 'icts', 'amphibian']
+word: further .. neighbors: ['joint', 'formed', 'going', 'disparity', 'conducting', 'needed', 'underscore', 'validate', 'expand', 'encourage', 'arise', 'locate', 'clean', 'required', 'comparable', 'underscoring', 'hold', 'depicted', 'proximal', 'barrier']
+word: first .. neighbors: ['second', 'fourth', 'report', 'third', 'semester', 'revised', 'th', 'prospective', 'record', 'briefly', 'carchi', 'step', 'southeast', 'twenty', 'reason', 'injuries', 'explains', 'documented', 'initial', 'evaluates']
+word: fashion .. neighbors: ['industry', 'ai', 'sustainability', 'businesses', 'domains', 'intelligence', 'societal', 'sized', 'guiding', 'recurring', 'developments', 'depicted', 'enterprises', 'foster', 'bases', 'suggestions', 'introduces', 'answer', 'continuity', 'prisma']
+word: industry .. neighbors: ['fashion', 'industries', 'textile', 'fundamentals', 'popular', 'biodiverse', 'nanomaterials', 'biodegradable', 'sustainability', 'bioactive', 'synthetic', 'friendly', 'elaboration', 'promising', 'enterprises', 'bio', 'foundations', 'ensure', 'emphasized', 'maximize']
+Topic 11 .. Time: 2 ===> ['characterized', 'rl', 'expert', 'john', 'ltd', 'values', 'second', 'increase', 'sensitivity', 'one']
+Visualize word embeddings ...
+word: characterized .. neighbors: ['fourier', 'dispersive', 'tem', 'synthetized', 'microscopy', 'apparent', 'ray', 'highly', 'diffraction', 'transmission', 'measured', 'vis', 'scanning', 'probably', 'gaining', 'produces', 'uv', 'infrared', 'hplc', 'thin']
+word: rl .. neighbors: ['vehicles', 'vehicle', 'brown', 'uniform', 'traffic', 'dr', 'glassy', 'gray', 'riemann', 'ostrowski', 'specified', 'discoloration', 'slightly', 'dioxide', 'mm', 'marks', 'proximal', 'reinforcement', 'hermite', 'derivative']
+word: expert .. neighbors: ['org', 'list', 're', 'workshops', 'recommendations', 'lda', 'manuscript', 'website', 'foundation', 'details', 'colaizzi', 'maps', 'fuzzy', 'institute', 'meeting', 'iplus', 'logical', 'referral', 'consensus', 'caregivers']
+word: john .. neighbors: ['journal', 'british', 'ltd', 'published', 'joint', 'linnean', 'informa', 'ecology', 'italy', 'biogeography', 'francis', 'uk', 'authors', 'press', 'licence', 'trading', 'org', 'correction', 'gradients', 'peoples']
+word: ltd .. neighbors: ['john', 'licence', 'switzerland', 'british', 'journal', 'publishing', 'exclusive', 'published', 'license', 'author', 'ag', 'nature', 'correction', 'joint', 'linnean', 'francis', 'bio', 'org', 'permissions', 'informa']
+word: values .. neighbors: ['cronbach', 'cv', 'personnel', 'coefficient', 'reproducibility', 'exceeded', 'embedded', 'pb', 'coefficients', 'indicating', 'favorable', 'robustness', 'constant', 'metric', 'alpha', 'domain', 'indices', 'institution', 'acceptable', 'normative']
+word: second .. neighbors: ['third', 'fourth', 'first', 'explains', 'semester', 'twenty', 'tomography', 'enlarged', 'divided', 'dose', 'strongest', 'participant', 'increment', 'dysfunction', 'th', 'twice', 'center', 'differentiable', 'holotype', 'poisson']
+word: increase .. neighbors: ['physically', 'reduces', 'tends', 'decrease', 'greatly', 'sustained', 'decreases', 'disturbances', 'increases', 'displacement', 'average', 'greater', 'promoted', 'decreased', 'moisture', 'conversely', 'deformation', 'reductions', 'hr', 'partly']
+word: sensitivity .. neighbors: ['specificity', 'reproducibility', 'estimating', 'robustness', 'glassy', 'transitions', 'spectra', 'emission', 'titanium', 'electric', 'superior', 'electrode', 'sensors', 'detecting', 'finite', 'relative', 'diameter', 'fitted', 'improves', 'triangulation']
+word: one .. neighbors: ['another', 'hundred', 'six', 'last', 'megadiverse', 'problematic', 'twenty', 'member', 'most', 'chromosome', 'widespread', 'periodicals', 'photoelectrocatalysis', 'phenomenological', 'disproportionately', 'permits', 'oxford', 'online', 'basel', 'unrestricted']
+Topic 11 .. Time: 4 ===> ['over', 'member', 'itself', 'across', 'language', 'only', 'expanded', 'one', 'american', 'eight']
+Visualize word embeddings ...
+word: over .. neighbors: ['decades', 'sheet', 'past', 'relating', 'period', 'forecast', 'sets', 'comprehend', 'nationwide', 'autonomous', 'month', 'younger', 'atmosphere', 'half', 'similarly', 'efficiencies', 'reactivity', 'reactions', 'nearly', 'municipalities']
+word: member .. neighbors: ['junior', 'synonyms', 'undescribed', 'monophyletic', 'synonym', 'holotype', 'bats', 'morphologically', 'unnamed', 'megadiverse', 'cytochrome', 'subfamilies', 'rhinella', 'french', 'placement', 'predominantly', 'separate', 'excluded', 'speciose', 'sister']
+word: itself .. neighbors: ['peoples', 'keep', 'interests', 'millions', 'everything', 'desire', 'phenomena', 'message', 'constitutional', 'getting', 'interpretation', 'politics', 'justice', 'engineers', 'speaking', 'initiatives', 'true', 'funding', 'positioning', 'opened']
+word: across .. neighbors: ['rainforests', 'latitudinal', 'unclear', 'tropics', 'climates', 'gradients', 'continents', 'anurans', 'temperate', 'globally', 'biomes', 'biogeographical', 'explaining', 'hypothesized', 'assemblages', 'biotic', 'predation', 'subset', 'holds', 'africa']
+word: language .. neighbors: ['english', 'sign', 'speaking', 'comprehension', 'spanish', 'word', 'reading', 'linguistic', 'programming', 'languages', 'portuguese', 'interested', 'corpus', 'just', 'drama', 'clinician', 'secondly', 'argues', 'issued', 'cognition']
+word: only .. neighbors: ['not', 'but', 'latitude', 'none', 'corresponded', 'did', 'poorest', 'rarely', 'possess', 'does', 'appeared', 'ensures', 'extreme', 'extinct', 'fewer', 'feces', 'pond', 'consistently', 'correlated', 'comply']
+word: expanded .. neighbors: ['biodiverse', 'germany', 'endemism', 'advances', 'orders', 'unnamed', 'reptile', 'categorized', 'keep', 'geography', 'date', 'contributing', 'gruyter', 'reproduction', 'entrepreneurship', 'https', 'llc', 'london', 'tschilas', 'artculo']
+word: one .. neighbors: ['another', 'hundred', 'six', 'last', 'megadiverse', 'problematic', 'twenty', 'member', 'most', 'chromosome', 'widespread', 'periodicals', 'photoelectrocatalysis', 'phenomenological', 'disproportionately', 'permits', 'oxford', 'online', 'basel', 'unrestricted']
+word: american .. neighbors: ['latin', 'caribbean', 'america', 'guatemala', 'south', 'mexico', 'argentina', 'drama', 'paraguay', 'tv', 'nations', 'salvador', 'north', 'mentioned', 'cuba', 'uruguay', 'speaking', 'formal', 'caycho', 'member']
+word: eight .. neighbors: ['randomly', 'probabilistic', 'six', 'continents', 'virtually', 'hundred', 'mainland', 'thirteen', 'collect', 'heads', 'participated', 'captured', 'belonging', 'sixteen', 'predominated', 'belonged', 'thirty', 'completed', 'unnamed', 'traps']
+Topic 12 .. Time: 0 ===> ['na', 'conditions', 'far', 'films', 'face', 'virtual', 'then', 'substrate', 'action', 'oxidation']
+Visualize word embeddings ...
+word: na .. neighbors: ['glassy', 'bare', 'photoanode', 'discoloration', 'mineralization', 'titanium', 'martino', 'moreta', 'lobos', 'herrera', 'figares', 'cyclic', 'andrade', 'anode', 'prado', 'cervigni', 'bdd', 'gallegos', 'rivera', 'boron']
+word: conditions .. neighbors: ['housing', 'composite', 'humid', 'degraded', 'inadequate', 'controlled', 'bare', 'temperatures', 'cope', 'pilot', 'requiring', 'formulation', 'adapting', 'discoloration', 'raising', 'occupy', 'urbanization', 'oxidation', 'humidity', 'canopy']
+word: far .. neighbors: ['so', 'quite', 'pressures', 'timing', 'originally', 'varies', 'hypothesized', 'necessarily', 'enough', 'politics', 'unnamed', 'already', 'he', 'seem', 'moment', 'outstanding', 'appeared', 'leaving', 'question', 'ancestor']
+word: films .. neighbors: ['biodegradable', 'oxidant', 'polymer', 'pro', 'carotenoid', 'sodium', 'replace', 'packaging', 'film', 'textile', 'incorporated', 'ca', 'sustain', 'bare', 'harnessing', 'carotenoids', 'dyes', 'anode', 'quantity', 'radicals']
+word: face .. neighbors: ['distancing', 'forced', 'mode', 'staff', 'disaster', 'feelings', 'teachers', 'weaknesses', 'governments', 'faced', 'challenges', 'respond', 'safeguard', 'keep', 'vulnerability', 'put', 'demands', 'look', 'pose', 'routines']
+word: virtual .. neighbors: ['teaching', 'objects', 'teachers', 'adapting', 'classroom', 'museums', 'interactive', 'icts', 'curriculum', 'acm', 'sessions', 'stimulate', 'teacher', 'reality', 'telemedicine', 'learning', 'mathematics', 'ict', 'motivation', 'opened']
+word: then .. neighbors: ['matlab', 'scheme', 'select', 'ordinary', 'kernel', 'prove', 'participant', 'combinations', 'difference', 'assembled', 'besides', 'question', 'filter', 'filtration', 'auxiliary', 'popular', 'word', 'nucleotide', 'sequenced', 'depth']
+word: substrate .. neighbors: ['substrates', 'anode', 'bare', 'faster', 'temperatures', 'anurans', 'air', 'catalytic', 'potentials', 'nocturnal', 'dorsal', 'coloration', 'hydroxyl', 'turbidity', 'bdd', 'sea', 'synthetized', 'uniform', 'warm', 'climates']
+word: action .. neighbors: ['albicans', 'aureus', 'mechanism', 'autores', 'staphylococcus', 'go', 'inhibition', 'goes', 'vitro', 'membrane', 'antibacterial', 'conflicts', 'undergraduate', 'oxide', 'oxidant', 'combat', 'safe', 'prone', 'innate', 'theories']
+word: oxidation .. neighbors: ['electrochemical', 'mineralization', 'boron', 'degradation', 'anode', 'photoanode', 'bare', 'oxidant', 'diamond', 'hydroxyl', 'bdd', 'radicals', 'titanium', 'efficiencies', 'oxygen', 'electrodes', 'pollutants', 'hydrogen', 'peroxide', 'tio']
+Topic 12 .. Time: 2 ===> ['factors', 'minimum', 'may', 'high', 'risk', 'microbial', 'all', 'dynamics', 'variables', 'parasites']
+Visualize word embeddings ...
+word: factors .. neighbors: ['influencing', 'influenced', 'mediating', 'influences', 'influence', 'explaining', 'drivers', 'maintenance', 'binomial', 'risk', 'productivity', 'complications', 'partly', 'disaster', 'disparities', 'contextual', 'timing', 'involvement', 'orientation', 'affect']
+word: minimum .. neighbors: ['ctmax', 'pond', 'mic', 'varied', 'neither', 'chi', 'tolerance', 'driver', 'preferred', 'correlations', 'mosquito', 'plasticity', 'statistically', 'latitude', 'difference', 'meal', 'searched', 'maximum', 'urine', 'seasonality']
+word: may .. neighbors: ['partly', 'alter', 'arise', 'might', 'rarely', 'disturbances', 'hold', 'could', 'will', 'extinct', 'prolonged', 'likely', 'shifts', 'geography', 'occur', 'nevertheless', 'grow', 'individual', 'tissues', 'trigger']
+word: high .. neighbors: ['low', 'altitude', 'ng', 'turnover', 'elevated', 'extremely', 'levels', 'phenolic', 'altitudes', 'liquid', 'very', 'lipid', 'alpha', 'plasticity', 'comprised', 'exhibiting', 'relatively', 'pressure', 'latitude', 'basal']
+word: risk .. neighbors: ['cardiovascular', 'raise', 'disaster', 'complications', 'morbidity', 'injuries', 'consumers', 'extinction', 'factors', 'protect', 'prolonged', 'exposure', 'urine', 'woman', 'adolescent', 'insomnia', 'venous', 'dose', 'arterial', 'hazard']
+word: microbial .. neighbors: ['yeast', 'fungal', 'plasma', 'pathogenic', 'extensively', 'fungus', 'albicans', 'membrane', 'grown', 'multidrug', 'staphylococcus', 'assembly', 'pivotal', 'peptide', 'underestimated', 'synthetized', 'pathogenesis', 'aureus', 'insects', 'hotspots']
+word: all .. neighbors: ['reserved', 'rights', 'brasileira', 'politecnica', 'autonoma', 'facultad', 'except', 'publicaciones', 'fundine', 'habana', 'medicas', 'estudios', 'sociedad', 'informacao', 'sede', 'salesiana', 'universidad', 'nacional', 'escuela', 'ciencias']
+word: dynamics .. neighbors: ['rasmussen', 'instability', 'implies', 'coexistence', 'accompanied', 'vivas', 'underlying', 'solutions', 'specialization', 'understand', 'cortez', 'equally', 'strengthen', 'cluster', 'representations', 'extinction', 'meal', 'accounts', 'decline', 'alter']
+word: variables .. neighbors: ['categorical', 'exact', 'pearson', 'chi', 'latent', 'bivariate', 'square', 'predictor', 'logistic', 'adjusting', 'independent', 'socioeconomic', 'anxiety', 'regression', 'poisson', 'mediating', 'indices', 'differed', 'anova', 'calculate']
+word: parasites .. neighbors: ['clonal', 'infecting', 'relatedness', 'meal', 'recombination', 'plasmodium', 'falciparum', 'causative', 'isolate', 'typing', 'polymorphism', 'wild', 'assay', 'virulence', 'dtus', 'appeared', 'exon', 'sympatric', 'nucleotide', 'pcr']
+Topic 12 .. Time: 4 ===> ['thanks', 'motivation', 'improving', 'us', 'group', 'or', 'adequate', 'updated', 'application', 'one']
+Visualize word embeddings ...
+word: thanks .. neighbors: ['feel', 'perceive', 'think', 'profession', 'he', 'comprehend', 'curricula', 'money', 'behind', 'accomplish', 'quantity', 'her', 'answer', 'codes', 'transcendental', 'autonomous', 'option', 'come', 'leaving', 'frontier']
+word: motivation .. neighbors: ['conscious', 'mathematics', 'novelty', 'answers', 'supervision', 'classes', 'taught', 'interested', 'doing', 'comprehension', 'curricula', 'classroom', 'flexibility', 'ease', 'disadvantages', 'teaching', 'icts', 'favor', 'willingness', 'skills']
+word: improving .. neighbors: ['pace', 'reducing', 'autores', 'emphasizing', 'thereby', 'beneficial', 'transportation', 'recurring', 'icts', 'promoting', 'improve', 'tends', 'enhancing', 'personalized', 'guiding', 'strengthened', 'impacting', 'originality', 'fostering', 'ensures']
+word: us .. neighbors: ['allowed', 'allows', 'behind', 'thanks', 'allow', 'leaving', 'know', 'feel', 'reconstruct', 'logical', 'visualization', 'themes', 'gains', 'nearly', 'opportunity', 'infer', 'he', 'comprehend', 'usd', 'scopus']
+word: group .. neighbors: ['trading', 'rhinella', 'former', 'uk', 'monophyletic', 'groups', 'informa', 'assigned', 'candidate', 'holotype', 'anura', 'clade', 'comprises', 'sixteen', 'unnamed', 'junior', 'experimental', 'divide', 'diversified', 'valid']
+word: or .. neighbors: ['either', 'extensive', 'fewer', 'neutral', 'permitted', 'regardless', 'equal', 'grow', 'protective', 'ci', 'suffer', 'smoking', 'scattered', 'residence', 'hard', 'insomnia', 'arterial', 'rarely', 'facilities', 'older']
+word: adequate .. neighbors: ['difficulty', 'cfi', 'adjustment', 'rmsea', 'fit', 'tli', 'srmr', 'irt', 'unidimensional', 'metric', 'psychometric', 'acceptable', 'item', 'invariant', 'scalar', 'consistency', 'equivalence', 'cronbach', 'factorial', 'strict']
+word: updated .. neighbors: ['lacks', 'synonyms', 'name', 'call', 'illustrations', 'specimen', 'speciose', 'recommend', 'undescribed', 'synonym', 'anticancer', 'junior', 'rubus', 'descriptions', 'vertebrate', 'magnolia', 'morphologically', 'osteology', 'update', 'description']
+word: application .. neighbors: ['iplus', 'mobile', 'disadvantages', 'usability', 'ease', 'therapies', 'oxide', 'prioritizing', 'interactive', 'motivate', 'adaptability', 'stimulate', 'civil', 'enhance', 'interested', 'curricula', 'motivated', 'interviewed', 'par', 'intellectual']
+word: one .. neighbors: ['another', 'hundred', 'six', 'last', 'megadiverse', 'problematic', 'twenty', 'member', 'most', 'chromosome', 'widespread', 'periodicals', 'photoelectrocatalysis', 'phenomenological', 'disproportionately', 'permits', 'oxford', 'online', 'basel', 'unrestricted']
+Topic 13 .. Time: 0 ===> ['miocene', 'presents', 'two', 'main', 'preparation', 'divided', 'clades', 'into', 'has', 'system']
+Visualize word embeddings ...
+word: miocene .. neighbors: ['dispersals', 'pliocene', 'diversified', 'mya', 'diverged', 'glacial', 'amazonia', 'shield', 'diversification', 'pleistocene', 'ancient', 'lowlands', 'atlantic', 'foothills', 'ma', 'trans', 'clades', 'mid', 'fluctuations', 'speciation']
+word: presents .. neighbors: ['deficit', 'describes', 'pencil', 'addresses', 'objects', 'suffers', 'disadvantages', 'consists', 'simon', 'automatic', 'introduces', 'conception', 'explains', 'interesting', 'update', 'impulse', 'option', 'supervision', 'compares', 'great']
+word: two .. neighbors: ['consisting', 'inhabiting', 'six', 'locations', 'hundred', 'coi', 'five', 'displaced', 'randomly', 'localities', 'four', 'nuclear', 'mexico', 'diagnosed', 'morphometrics', 'fragments', 'dimensional', 'highland', 'whom', 'geometric']
+word: main .. neighbors: ['developments', 'suffered', 'ancestral', 'limitation', 'goal', 'benefited', 'employer', 'rodrguez', 'reproduction', 'disproportionately', 'elsevier', 'artculo', 'pte', 'entrepreneurship', 'prez', 'photoelectrocatalysis', 'politcnica', 'verlag', 'phenomenological', 'permits']
+word: preparation .. neighbors: ['boron', 'diamond', 'photoanode', 'deposition', 'bare', 'glassy', 'mineralization', 'manuscript', 'peroxide', 'bdd', 'usd', 'usual', 'chosen', 'library', 'nanotubes', 'titanium', 'documentary', 'doped', 'doing', 'electrode']
+word: divided .. neighbors: ['done', 'into', 'preparation', 'sections', 'represented', 'separately', 'randomly', 'allocation', 'member', 'predominated', 'hundred', 'semester', 'candidate', 'topology', 'mage', 'develops', 'stages', 'photoanode', 'consisting', 'plus']
+word: clades .. neighbors: ['unnamed', 'monophyletic', 'diversified', 'subfamilies', 'clade', 'diverged', 'ancient', 'miocene', 'inferred', 'undescribed', 'putative', 'sensu', 'dispersals', 'rhinella', 'monophyly', 'toads', 'lineages', 'delimitation', 'synonym', 'ancestor']
+word: into .. neighbors: ['account', 'divided', 'insights', 'taking', 'insight', 'consideration', 'sections', 'taken', 'transformed', 'incorporate', 'reverse', 'grouped', 'categorized', 'evaluation', 'putting', 'actions', 'ordinary', 'comprising', 'comprises', 'build']
+word: has .. neighbors: ['been', 'gained', 'brought', 'outstanding', 'pencil', 'funding', 'novelty', 'considerable', 'gaining', 'cuba', 'recent', 'substantially', 'last', 'become', 'keep', 'recently', 'overlooked', 'modify', 'millions', 'continues']
+word: system .. neighbors: ['automate', 'rasmussen', 'sufficient', 'equipped', 'links', 'server', 'equipment', 'hybrid', 'architectures', 'web', 'electricity', 'provincial', 'strengthen', 'things', 'module', 'optimizes', 'intelligent', 'sensory', 'electrical', 'friendly']
+Topic 13 .. Time: 2 ===> ['residents', 'pulse', 'importance', 'formation', 'planning', 'sars', 'ma', 'synthesis', 'activity', 'spatial']
+Visualize word embeddings ...
+word: residents .. neighbors: ['tourists', 'municipal', 'empowerment', 'tourism', 'perceptions', 'postgraduate', 'involvement', 'puerto', 'administered', 'tourist', 'bivariate', 'mothers', 'commerce', 'canton', 'registration', 'february', 'employment', 'thirteen', 'planned', 'mediating']
+word: pulse .. neighbors: ['voltammetry', 'cyclic', 'glassy', 'cv', 'colorimetric', 'reproducibility', 'boron', 'peroxide', 'fourier', 'dispersive', 'differential', 'diamond', 'ions', 'infrared', 'functionalized', 'ftir', 'nh', 'extract', 'vis', 'aqueous']
+word: importance .. neighbors: ['highlights', 'underscore', 'emphasizing', 'underscores', 'emphasize', 'raise', 'contributing', 'carefully', 'tailored', 'greatly', 'disparities', 'guiding', 'add', 'conducting', 'lies', 'coexistence', 'need', 'geography', 'urgent', 'altering']
+word: formation .. neighbors: ['pliocene', 'hydroxyl', 'plasma', 'dispersals', 'recombination', 'electrodes', 'cellular', 'radicals', 'photoanode', 'promoted', 'mineralization', 'membrane', 'miocene', 'ftir', 'proliferation', 'ma', 'phenotypes', 'oxidant', 'lateral', 'bdd']
+word: planning .. neighbors: ['empowerment', 'decisions', 'plans', 'conflicts', 'involvement', 'plan', 'suffering', 'compares', 'guiding', 'brings', 'demands', 'integrates', 'italy', 'residents', 'initiative', 'flexibility', 'tourists', 'circumstances', 'trust', 'strategic']
+word: sars .. neighbors: ['cov', 'coronavirus', 'viral', 'outbreak', 'viruses', 'virus', 'causative', 'infect', 'acute', 'managed', 'respiratory', 'infectious', 'infection', 'antiviral', 'syndrome', 'inflammation', 'declared', 'epidemiology', 'lung', 'igg']
+word: ma .. neighbors: ['trans', 'miocene', 'pliocene', 'dispersals', 'bare', 'cm', 'discoloration', 'diversified', 'mya', 'anode', 'min', 'diverged', 'bdd', 'pleistocene', 'mineralization', 'densities', 'hydroxyl', 'glacial', 'tio', 'photoanode']
+word: synthesis .. neighbors: ['synthesized', 'silver', 'nanotubes', 'synthetized', 'nanoparticles', 'quick', 'aqueous', 'colorimetric', 'magnetic', 'geometry', 'prepare', 'activated', 'go', 'orange', 'peptide', 'fourier', 'prepared', 'agnps', 'fast', 'granular']
+word: activity .. neighbors: ['antioxidant', 'anticancer', 'mic', 'antifungal', 'albicans', 'docking', 'staphylococcus', 'closer', 'aureus', 'inhibitory', 'nocturnal', 'displayed', 'nh', 'lesser', 'oxidant', 'promise', 'chemically', 'sedentary', 'escherichia', 'diurnal']
+word: spatial .. neighbors: ['temporal', 'structuring', 'interspecific', 'similarity', 'scales', 'disturbance', 'associations', 'turnover', 'unclear', 'anthropogenic', 'spatially', 'abundances', 'drivers', 'similarities', 'beta', 'intra', 'partly', 'shifting', 'driver', 'initiative']
+Topic 13 .. Time: 4 ===> ['such', 'effective', 'reserved', 'consequences', 'significant', 'known', 'suggest', 'part', 'result', 'rich']
+Visualize word embeddings ...
+word: such .. neighbors: ['as', 'others', 'etc', 'smoking', 'inherent', 'performing', 'reactive', 'uses', 'helps', 'weaknesses', 'poses', 'thought', 'locate', 'crime', 'acm', 'emerge', 'external', 'acting', 'inadequate', 'sustained']
+word: effective .. neighbors: ['efficient', 'protocol', 'optimized', 'successful', 'flexible', 'scrum', 'agnps', 'enabled', 'agile', 'optimizing', 'desirable', 'quick', 'engaging', 'ensure', 'iterative', 'option', 'feasible', 'makes', 'looking', 'antiviral']
+word: reserved .. neighbors: ['rights', 'all', 'universidad', 'politecnica', 'brasileira', 'facultad', 'nacional', 'autonoma', 'fundine', 'salesiana', 'instituto', 'publicaciones', 'catolica', 'escuela', 'medicas', 'simon', 'neurologica', 'habana', 'difusion', 'ciencias']
+word: consequences .. neighbors: ['feelings', 'safeguard', 'lies', 'sphere', 'put', 'tends', 'francis', 'funding', 'declared', 'strict', 'crises', 'deterioration', 'planet', 'equity', 'trust', 'pose', 'partner', 'guiding', 'complications', 'motion']
+word: significant .. neighbors: ['statistically', 'differences', 'correlation', 'anova', 'pearson', 'decrease', 'predictor', 'none', 'considerable', 'correlations', 'improvements', 'regard', 'weak', 'presenting', 'reduction', 'indicating', 'poses', 'characteristic', 'revealed', 'martnez']
+word: known .. neighbors: ['magnolia', 'contains', 'adds', 'auxiliary', 'another', 'forming', 'distinctive', 'slopes', 'fossil', 'rhinella', 'underestimated', 'little', 'twice', 'identities', 'localities', 'lesser', 'generalize', 'locality', 'morphologically', 'already']
+word: suggest .. neighbors: ['declined', 'conversely', 'findings', 'indicate', 'suggesting', 'indicating', 'revealed', 'highlight', 'specialized', 'hypothesis', 'diverged', 'showed', 'underscore', 'allopatric', 'observed', 'diets', 'hypothesize', 'fidelity', 'expected', 'show']
+word: part .. neighbors: ['beyond', 'legacy', 'licence', 'science', 'germany', 'projects', 'outline', 'francisco', 'ongoing', 'january', 'exclusively', 'parts', 'effort', 'artculo', 'https', 'pte', 'section', 'inc', 'asociacin', 'disproportionately']
+word: result .. neighbors: ['papers', 'auxiliary', 'gains', 'numbers', 'tends', 'increment', 'considerable', 'reflects', 'evident', 'stated', 'classified', 'noted', 'acm', 'diagnostic', 'as', 'cannot', 'inclusion', 'object', 'offline', 'deformation']
+word: rich .. neighbors: ['carotenoids', 'foods', 'larvae', 'apparent', 'subfamilies', 'endemism', 'unlike', 'speciose', 'exists', 'fatty', 'holds', 'fruits', 'lipid', 'unnamed', 'carotenoid', 'fungi', 'anuran', 'ingredients', 'vertebrate', 'occurs']
+Topic 14 .. Time: 0 ===> ['languages', 'government', 'actions', 'control', 'institutional', 'initially', 'spain', 'published', 'fungal', 'public']
+Visualize word embeddings ...
+word: languages .. neighbors: ['sign', 'intercultural', 'curricula', 'just', 'regard', 'said', 'tradition', 'cultures', 'speaking', 'disciplines', 'equivalence', 'normative', 'language', 'leadership', 'phenomenology', 'politics', 'desirable', 'concludes', 'linguistic', 'argues']
+word: government .. neighbors: ['municipal', 'accounts', 'transparency', 'adoption', 'crime', 'governments', 'empowerment', 'policies', 'competitiveness', 'profitability', 'elaboration', 'twitter', 'stated', 'rafael', 'interests', 'began', 'committed', 'registration', 'governmental', 'labor']
+word: actions .. neighbors: ['sphere', 'campaigns', 'contextual', 'tailored', 'priority', 'measures', 'distancing', 'preventive', 'willingness', 'inform', 'directed', 'programmes', 'affective', 'weaknesses', 'reverse', 'minimize', 'policies', 'altering', 'authorities', 'trust']
+word: control .. neighbors: ['inhibitory', 'campaigns', 'handling', 'smart', 'actions', 'prevention', 'false', 'programmes', 'vehicle', 'predictive', 'driving', 'assay', 'burden', 'experimental', 'difusion', 'interests', 'inform', 'mdpi', 'multidimensional', 'multidisciplinary']
+word: institutional .. neighbors: ['transparency', 'seeking', 'empowerment', 'governance', 'strengthening', 'prioritizing', 'trust', 'tourists', 'committed', 'municipal', 'strategic', 'websites', 'equitable', 'leadership', 'strengthened', 'welfare', 'profitability', 'administrative', 'elaboration', 'normative']
+word: initially .. neighbors: ['scielo', 'pubmed', 'scholar', 'scopus', 'keywords', 'verbal', 'google', 'papers', 'graphical', 'constructed', 'tables', 'mage', 'asymptomatic', 'libertarian', 'sections', 'diversified', 'narratives', 'exact', 'minimal', 'databases']
+word: spain .. neighbors: ['tv', 'television', 'usa', 'dramatic', 'united', 'guatemala', 'series', 'october', 'paraguay', 'drama', 'pneumonia', 'catholic', 'takes', 'caribbean', 'libertarian', 'publication', 'chile', 'pontifical', 'barcelona', 'transparency']
+word: published .. neighbors: ['john', 'press', 'journal', 'uk', 'informa', 'org', 'portuguese', 'ltd', 'permissions', 'british', 'trading', 'publishing', 'linnean', 'journals', 'author', 'manuscript', 'scopus', 'publishers', 'peer', 'licence']
+word: fungal .. neighbors: ['underestimated', 'zoonotic', 'diseases', 'pathogens', 'burden', 'microbial', 'mexicana', 'summarize', 'equally', 'funding', 'megadiverse', 'unfortunately', 'multidrug', 'infect', 'causative', 'declines', 'homeostasis', 'considerable', 'infections', 'pathogenic']
+word: public .. neighbors: ['private', 'policies', 'policy', 'schools', 'spaces', 'governmental', 'empowerment', 'minimize', 'strengthened', 'sphere', 'transparency', 'municipal', 'ministry', 'cities', 'committed', 'seeking', 'protect', 'employment', 'collaboration', 'equitable']
+Topic 14 .. Time: 2 ===> ['magnetic', 'individualistic', 'broader', 'excellent', 'reactions', 'greater', 'improves', 'speed', 'root', 'error']
+Visualize word embeddings ...
+word: magnetic .. neighbors: ['resonance', 'oxide', 'go', 'granular', 'reactivity', 'nanotubes', 'synthetized', 'albicans', 'reactions', 'geometry', 'activated', 'anode', 'aureus', 'antibacterial', 'gel', 'nh', 'imaging', 'staphylococcus', 'cytotoxicity', 'catalytic']
+word: individualistic .. neighbors: ['burnout', 'parental', 'libertarian', 'varies', 'creates', 'reasons', 'cultures', 'unidimensional', 'parents', 'contrary', 'beliefs', 'comparable', 'equivalence', 'equality', 'atmosphere', 'drama', 'irt', 'embedded', 'scalar', 'invariant']
+word: broader .. neighbors: ['landscapes', 'radiation', 'enrich', 'embedded', 'individualistic', 'overlap', 'wider', 'relating', 'shallow', 'shed', 'employs', 'classic', 'interspecific', 'depicted', 'lies', 'largely', 'niche', 'move', 'thorough', 'shift']
+word: excellent .. neighbors: ['harnessing', 'naturally', 'peel', 'broad', 'innate', 'candidates', 'bioactive', 'particle', 'catalytic', 'alpha', 'estimations', 'acceptable', 'coefficients', 'phytochemical', 'resonance', 'peptides', 'solved', 'examples', 'biodegradable', 'plasticity']
+word: reactions .. neighbors: ['magnetic', 'kinetic', 'resonance', 'particle', 'signaling', 'reactivity', 'vera', 'binding', 'oxide', 'receptor', 'reduces', 'motion', 'immune', 'radiation', 'innate', 'bonds', 'sheet', 'inflammatory', 'trigger', 'plasma']
+word: greater .. neighbors: ['pronounced', 'suffer', 'equal', 'landfills', 'tendency', 'significantly', 'feel', 'fewer', 'affectation', 'positively', 'tend', 'outside', 'percent', 'stronger', 'increase', 'night', 'higher', 'decreases', 'physically', 'grow']
+word: improves .. neighbors: ['reproducibility', 'avoiding', 'substantially', 'willingness', 'bare', 'electrode', 'tio', 'glassy', 'sessions', 'clinician', 'classroom', 'specificity', 'retention', 'figures', 'enabled', 'getting', 'electric', 'ict', 'motivation', 'nanotubes']
+word: speed .. neighbors: ['sound', 'wind', 'vehicles', 'variations', 'retrieve', 'alongside', 'proximal', 'recordings', 'constraints', 'heat', 'simulate', 'contain', 'peaks', 'deployed', 'transitions', 'electric', 'band', 'driving', 'rf', 'communications']
+word: root .. neighbors: ['square', 'ng', 'seedlings', 'df', 'particle', 'tli', 'cfi', 'parallel', 'proportional', 'srmr', 'complexes', 'personality', 'approximation', 'rmsea', 'gallic', 'employs', 'ratios', 'glucose', 'reproducibility', 'anova']
+word: error .. neighbors: ['metric', 'srmr', 'cfi', 'rmsea', 'versions', 'tli', 'square', 'ostrowski', 'fit', 'understandable', 'impulse', 'employs', 'absolute', 'convergent', 'vivas', 'fractional', 'exact', 'weighted', 'cortez', 'integrals']
+Topic 14 .. Time: 4 ===> ['local', 'square', 'metrics', 'ecuadorian', 'relevant', 'by', 'first', 'noise', 'structure', 'units']
+Visualize word embeddings ...
+word: local .. neighbors: ['drivers', 'displacement', 'regional', 'turnover', 'concludes', 'niche', 'conserve', 'rasmussen', 'cotopaxi', 'realities', 'volcanoes', 'landscape', 'communities', 'offering', 'warming', 'integrate', 'physically', 'limitation', 'opportunities', 'parameter']
+word: square .. neighbors: ['chi', 'poisson', 'pearson', 'exact', 'categorical', 'anova', 'weighted', 'variance', 'computed', 'bivariate', 'stratified', 'cfi', 'metric', 'adjusted', 'regression', 'intervals', 'mood', 'mean', 'srmr', 'girls']
+word: metrics .. neighbors: ['precision', 'employs', 'occupancy', 'markov', 'explaining', 'random', 'filtering', 'mammal', 'differed', 'metric', 'clustering', 'seasonality', 'score', 'optimizes', 'basal', 'retention', 'hazards', 'embedded', 'concordance', 'poisson']
+word: ecuadorian .. neighbors: ['colombian', 'highlands', 'amazon', 'peruvian', 'orellana', 'sign', 'kichwa', 'ethnic', 'ecuadorians', 'referred', 'adolescent', 'coast', 'compares', 'provinces', 'foods', 'ambato', 'fruits', 'peru', 'dating', 'evaluates']
+word: relevant .. neighbors: ['clinically', 'tackle', 'socialization', 'dropout', 'makers', 'channels', 'telemedicine', 'overload', 'task', 'drawn', 'articles', 'singapore', 'commons', 'galpagos', 'sociodemographic', 'sons', 'london', 'unrestricted', 'spectrophotometry', 'garca']
+word: by .. neighbors: ['authors', 'caused', 'means', 'fourier', 'cubic', 'characterized', 'alone', 'measured', 'martnez', 'tschilas', 'mdpi', 'bolaos', 'garca', 'gmbh', 'gastrointestinal', 'bmj', 'politcnica', 'corts', 'transdisciplinary', 'sociodemographic']
+word: first .. neighbors: ['second', 'fourth', 'report', 'third', 'semester', 'revised', 'th', 'prospective', 'record', 'briefly', 'carchi', 'step', 'southeast', 'twenty', 'reason', 'injuries', 'explains', 'documented', 'initial', 'evaluates']
+word: noise .. neighbors: ['solved', 'air', 'stochastic', 'contain', 'coupling', 'nearby', 'recordings', 'infrasound', 'eruption', 'signals', 'atmospheric', 'hz', 'infer', 'observation', 'seismic', 'auxiliary', 'presumably', 'moving', 'utilize', 'alter']
+word: structure .. neighbors: ['factorial', 'indices', 'unidimensional', 'confirming', 'exhibits', 'dimensional', 'alpha', 'standardized', 'rainforests', 'stands', 'trait', 'fcnts', 'equivalence', 'determines', 'establishes', 'adjustment', 'structuring', 'alignment', 'invariance', 'convergent']
+word: units .. neighbors: ['otus', 'dtus', 'admitted', 'intensive', 'delimited', 'typing', 'discrete', 'coding', 'visited', 'july', 'parish', 'representing', 'triatomines', 'mitogenomic', 'rrna', 'attended', 'retrospective', 'terminal', 'census', 'nymphs']
+Topic 15 .. Time: 0 ===> ['technologies', 'valuable', 'television', 'citizens', 'expansion', 'planning', 'added', 'seismic', 'performance', 'classification']
+Visualize word embeddings ...
+word: technologies .. neighbors: ['ict', 'cybersecurity', 'brought', 'personalized', 'frameworks', 'enrich', 'enterprises', 'disciplines', 'deployed', 'iot', 'telemedicine', 'transparency', 'smart', 'icts', 'communication', 'societal', 'maximize', 'encouraging', 'strengthened', 'advancements']
+word: valuable .. neighbors: ['serve', 'insights', 'makers', 'messages', 'monitor', 'codes', 'crucial', 'prioritizing', 'contain', 'maintaining', 'tool', 'contained', 'engineers', 'aids', 'looking', 'mitigating', 'offering', 'recordings', 'underscore', 'optimizing']
+word: television .. neighbors: ['tv', 'dramatic', 'spain', 'advertising', 'regulate', 'drama', 'governments', 'usa', 'phenomenon', 'tourist', 'bases', 'mentioned', 'united', 'acceptance', 'popular', 'municipal', 'train', 'libertarian', 'divide', 'foundations']
+word: citizens .. neighbors: ['seeking', 'committed', 'accomplish', 'break', 'engage', 'labor', 'transparency', 'ensuring', 'catholic', 'profession', 'sede', 'motivate', 'salesiana', 'everything', 'pontifical', 'simon', 'academy', 'intellectual', 'societal', 'engagement']
+word: expansion .. neighbors: ['crises', 'coefficients', 'entire', 'francis', 'ancient', 'instability', 'consolidated', 'unexpected', 'funding', 'decades', 'mya', 'forecast', 'programmes', 'miocene', 'combined', 'specialization', 'frontier', 'fragmentation', 'regional', 'diverged']
+word: planning .. neighbors: ['empowerment', 'decisions', 'plans', 'conflicts', 'involvement', 'plan', 'suffering', 'compares', 'guiding', 'brings', 'demands', 'integrates', 'italy', 'residents', 'initiative', 'flexibility', 'tourists', 'circumstances', 'trust', 'strategic']
+word: added .. neighbors: ['cellulose', 'fiber', 'carotenoid', 'subjected', 'strength', 'craft', 'quantity', 'sold', 'biodegradable', 'physicochemical', 'dosage', 'oxidant', 'polymer', 'soils', 'big', 'pro', 'films', 'fatty', 'permissible', 'renewable']
+word: seismic .. neighbors: ['buildings', 'recordings', 'volcano', 'atmospheric', 'contain', 'infrasound', 'comprehend', 'earth', 'atmosphere', 'event', 'reinforcement', 'fall', 'necessarily', 'infer', 'automated', 'volcanic', 'easy', 'deployed', 'possess', 'engineers']
+word: performance .. neighbors: ['academic', 'chromatography', 'liquid', 'hplc', 'anova', 'uplc', 'comparing', 'puce', 'metrics', 'doing', 'peer', 'ion', 'mineralization', 'originality', 'increment', 'affective', 'educators', 'motivation', 'fibers', 'retention']
+word: classification .. neighbors: ['classifier', 'algorithms', 'neural', 'convolutional', 'cough', 'svm', 'audio', 'trained', 'python', 'educators', 'crisp', 'revision', 'automatic', 'programming', 'customer', 'classify', 'manner', 'engine', 'recognize', 'feature']
+Topic 15 .. Time: 2 ===> ['bright', 'structured', 'informa', 'fuzzy', 'provided', 'currently', 'description', 'form', 'detailed', 'when']
+Visualize word embeddings ...
+word: bright .. neighbors: ['singular', 'graphical', 'chemically', 'riemann', 'midpoint', 'ordinary', 'generalize', 'inspired', 'conspicuous', 'auxiliary', 'granular', 'naturally', 'kernel', 'rational', 'distinctive', 'colored', 'derivative', 'orange', 'uniform', 'dyes']
+word: structured .. neighbors: ['interview', 'colaizzi', 'complemented', 'collect', 'likert', 'semi', 'agile', 'stratified', 'probabilistic', 'interviewed', 'convenience', 'interviews', 'integrates', 'crisp', 'whom', 'archives', 'ended', 'engine', 'scrum', 'saturation']
+word: informa .. neighbors: ['trading', 'uk', 'peoples', 'francis', 'john', 'published', 'org', 'joint', 'publishing', 'crime', 'press', 'limited', 'programmes', 'specialists', 'meeting', 'british', 'campaigns', 'cc', 'licence', 'attempts']
+word: fuzzy .. neighbors: ['operator', 'computed', 'auxiliary', 'matlab', 'operators', 'stochastic', 'ordinary', 'simpson', 'ostrowski', 'singular', 'tables', 'rasmussen', 'classical', 'visualization', 'prove', 'calculus', 'convex', 'quantum', 'relations', 'integral']
+word: provided .. neighbors: ['original', 'medium', 'illustrations', 'any', 'cortez', 'vivas', 'list', 'maps', 'pro', 'website', 'illustrated', 'unusual', 'photographs', 'lacks', 'publication', 'details', 'arthropods', 'distribution', 'source', 'synonyms']
+word: currently .. neighbors: ['recognized', 'divide', 'speciose', 'millions', 'nominal', 'bats', 'otus', 'junior', 'candidate', 'synonyms', 'neotropics', 'traditionally', 'geography', 'monophyly', 'pencil', 'definitive', 'sometimes', 'taxonomic', 'taxonomy', 'synonym']
+word: description .. neighbors: ['illustrations', 'osteology', 'add', 'outstanding', 'detailed', 'name', 'lacks', 'speciose', 'placement', 'genus', 'synonyms', 'junior', 'bats', 'lowlands', 'adds', 'congeners', 'conspicuous', 'lizard', 'botanical', 'phylogeny']
+word: form .. neighbors: ['graphical', 'plots', 'bright', 'serve', 'shallow', 'shed', 'spanning', 'disability', 'representations', 'singular', 'produces', 'rational', 'forming', 'additional', 'films', 'facilitated', 'francis', 'validated', 'enrich', 'magnolia']
+word: detailed .. neighbors: ['descriptions', 'osteology', 'illustrations', 'photographs', 'description', 'synonyms', 'providing', 'develops', 'fieldwork', 'shallow', 'incorporates', 'integrates', 'rubus', 'lacks', 'compiled', 'revised', 'illustrate', 'update', 'herein', 'botanical']
+word: when .. neighbors: ['evident', 'receive', 'comparing', 'moment', 'task', 'zero', 'avoiding', 'acm', 'tschilas', 'entrepreneurship', 'reproduction', 'pramo', 'commons', 'gruyter', 'iop', 'politcnica', 'photoelectrocatalysis', 'phenomenological', 'conceptualization', 'permits']
+Topic 15 .. Time: 4 ===> ['advanced', 'allow', 'history', 'analytical', 'simulation', 'pharmaceutical', 'administrative', 'strengthen', 'design', 'respectively']
+Visualize word embeddings ...
+word: advanced .. neighbors: ['accelerated', 'oxidation', 'fundamentals', 'phenotypes', 'industries', 'extensively', 'mineralization', 'efficiencies', 'conducting', 'instruments', 'wastewater', 'cod', 'desirable', 'fostering', 'anova', 'behind', 'effluents', 'facilitating', 'reactive', 'personalized']
+word: allow .. neighbors: ['regulate', 'feel', 'comprehend', 'conscious', 'tends', 'proposals', 'affective', 'interfaces', 'ultimately', 'incorporating', 'properly', 'prioritizing', 'flexibility', 'helps', 'personalized', 'codes', 'consumer', 'creating', 'perceive', 'will']
+word: history .. neighbors: ['museum', 'structuring', 'spanning', 'spatio', 'rica', 'collections', 'costa', 'orders', 'delimited', 'unexpected', 'ancient', 'evolutionary', 'mtdna', 'phylogenomic', 'specimen', 'breeding', 'biogeographic', 'dispersals', 'divergence', 'natural']
+word: analytical .. neighbors: ['iterative', 'crisp', 'reasoning', 'matrices', 'inquiry', 'scielo', 'conformable', 'employs', 'sequential', 'sectional', 'classic', 'instruments', 'creative', 'traveling', 'geometry', 'combines', 'kernel', 'rational', 'computational', 'visualization']
+word: simulation .. neighbors: ['combines', 'visualization', 'stochastic', 'integrates', 'ease', 'iterative', 'rasmussen', 'ip', 'deployed', 'stimulate', 'automate', 'institution', 'enables', 'prioritizing', 'usefulness', 'discipline', 'pedagogical', 'comfort', 'accomplish', 'competencies']
+word: pharmaceutical .. neighbors: ['companies', 'foundations', 'predictive', 'sales', 'sensing', 'classify', 'store', 'fundamentals', 'retention', 'compound', 'peroxide', 'competitiveness', 'customers', 'contaminants', 'delivery', 'purposes', 'commerce', 'matrices', 'customer', 'marketing']
+word: administrative .. neighbors: ['staff', 'transparency', 'seeking', 'competencies', 'completed', 'employment', 'team', 'empowerment', 'workshops', 'careers', 'stay', 'pontifical', 'unemployment', 'welfare', 'institutions', 'teachers', 'usefulness', 'curricula', 'census', 'campus']
+word: strengthen .. neighbors: ['provincial', 'trust', 'icts', 'strengthened', 'improvement', 'strengthening', 'competencies', 'tailored', 'manner', 'enables', 'meaningful', 'acts', 'guiding', 'commitment', 'team', 'foster', 'empowerment', 'automate', 'authorities', 'dialogue']
+word: design .. neighbors: ['agile', 'interviewed', 'iplus', 'scrum', 'creative', 'probabilistic', 'graphic', 'correlational', 'sequential', 'combines', 'participatory', 'geometry', 'integrates', 'setting', 'discipline', 'engineers', 'prototype', 'iterative', 'methodology', 'pontifical']
+word: respectively .. neighbors: ['mg', 'gallic', 'ratio', 'ad', 'nymphs', 'nh', 'reproducibility', 'kg', 'mic', 'girls', 'ma', 'correspond', 'ranged', 'ci', 'reached', 'ion', 'exceeded', 'occurred', 'rr', 'count']
+Topic 16 .. Time: 0 ===> ['services', 'no', 'soft', 'usability', 're', 'web', 'due', 'skills', 'stimulation', 'previous']
+Visualize word embeddings ...
+word: services .. neighbors: ['provision', 'transportation', 'strengthened', 'telemedicine', 'continuity', 'ensuring', 'prioritizing', 'outpatient', 'goods', 'farmers', 'impacting', 'restoration', 'laws', 'ecosystem', 'sectors', 'agriculture', 'guiding', 'ensures', 'electricity', 'equipment']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+word: soft .. neighbors: ['tract', 'fresh', 'coded', 'anatomy', 'hard', 'versus', 'law', 'carotenoids', 'intestinal', 'rule', 'drying', 'vehicle', 'orellana', 'mellitus', 'pathologies', 'isolate', 'nymphs', 'tissues', 'soluble', 'klebsiella']
+word: usability .. neighbors: ['interface', 'interested', 'usefulness', 'app', 'iplus', 'scrum', 'wcag', 'experts', 'agile', 'motivate', 'interviewed', 'programming', 'pedagogical', 'scielo', 'user', 'game', 'prioritizing', 'accessibility', 'evaluations', 'editor']
+word: re .. neighbors: ['permitted', 'permissions', 'nc', 'org', 'expert', 'see', 'name', 'academy', 'boundaries', 'manuscript', 'portuguese', 'mitogenomic', 'brasileira', 'illustrated', 'magnolia', 'cycling', 'publishing', 'fundine', 'complement', 'specimen']
+word: web .. neighbors: ['websites', 'accessibility', 'website', 'wcag', 'server', 'pubmed', 'par', 'scopus', 'usability', 'accessible', 'scholar', 'comply', 'texts', 'compliance', 'google', 'standards', 'guidelines', 'evaluations', 'latest', 'scielo']
+word: due .. neighbors: ['insufficient', 'failures', 'prolonged', 'overcome', 'completely', 'presumably', 'regulating', 'overlooked', 'yield', 'deterioration', 'leading', 'gaining', 'transportation', 'induced', 'landfills', 'tumor', 'tends', 'numerous', 'break', 'attribution']
+word: skills .. neighbors: ['competencies', 'icts', 'comprehension', 'motivation', 'abilities', 'flexibility', 'affective', 'cognitive', 'classroom', 'memory', 'mathematics', 'pace', 'verbal', 'supervision', 'engaging', 'cognition', 'orientation', 'conscious', 'interested', 'proposals']
+word: stimulation .. neighbors: ['stimulate', 'conscious', 'deficit', 'rehabilitation', 'supervision', 'reproducibility', 'reasoning', 'motor', 'flexibility', 'clinician', 'memory', 'executive', 'favor', 'motivation', 'systematic', 'cognitive', 'comprehension', 'solve', 'games', 'music']
+word: previous .. neighbors: ['reports', 'specificity', 'once', 'dose', 'comparable', 'never', 'juvenile', 'ancestor', 'reviews', 'methodological', 'estimations', 'conducting', 'sciences', 'shed', 'sons', 'unrestricted', 'periodicals', 'gonzlez', 'tschilas', 'elsevier']
+Topic 16 .. Time: 2 ===> ['variants', 'rates', 'evolution', 'per', 'calculated', 'license', 'total', 'licence', 'exclusive', 'under']
+Visualize word embeddings ...
+word: variants .. neighbors: ['identities', 'operator', 'differentiable', 'ostrowski', 'riemann', 'employs', 'auxiliary', 'ordinary', 'simpson', 'hermite', 'integrals', 'calculus', 'symmetry', 'convexity', 'hadamard', 'prove', 'kernel', 'extended', 'derive', 'boundary']
+word: rates .. neighbors: ['mortality', 'reductions', 'hospitalization', 'morbidity', 'deaths', 'younger', 'incidence', 'nationwide', 'disparities', 'projected', 'survival', 'losses', 'explaining', 'proxy', 'increases', 'annual', 'pond', 'forecast', 'adjusted', 'altitude']
+word: evolution .. neighbors: ['boundaries', 'spatio', 'ecology', 'geography', 'drive', 'pliocene', 'implications', 'shaping', 'pleistocene', 'genetics', 'british', 'outstanding', 'john', 'underlying', 'overlap', 'dispersals', 'biogeography', 'francis', 'allopatric', 'diversification']
+word: per .. neighbors: ['accounted', 'usd', 'admissions', 'poorest', 'annual', 'hr', 'younger', 'adjusting', 'deaths', 'birth', 'year', 'estimated', 'frequencies', 'approximately', 'calculated', 'census', 'intervals', 'percent', 'equivalent', 'standardized']
+word: calculated .. neighbors: ['poisson', 'fitted', 'chi', 'bivariate', 'standardized', 'weighted', 'excel', 'intervals', 'census', 'annual', 'adjusting', 'dispersion', 'poorest', 'pearson', 'logistic', 'stratified', 'estimated', 'microscopy', 'usd', 'consolidated']
+word: license .. neighbors: ['exclusive', 'author', 'ag', 'switzerland', 'licence', 'nature', 'editor', 'under', 'cortez', 'applicable', 'vivas', 'ltd', 'permitted', 'clinician', 'minimize', 'original', 'italy', 'restoration', 'publishers', 'permissions']
+word: total .. neighbors: ['randomly', 'gallic', 'predominated', 'selected', 'fatty', 'nymphs', 'mercury', 'kg', 'admissions', 'participated', 'ad', 'excel', 'mg', 'thirteen', 'july', 'comprised', 'sold', 'phenolic', 'nh', 'ranged']
+word: licence .. neighbors: ['exclusive', 'ltd', 'germany', 'license', 'ag', 'author', 'publishing', 'org', 'switzerland', 'nature', 'permitted', 'holds', 'british', 'under', 'proportions', 'john', 'journal', 'mol', 'correction', 'engines']
+word: exclusive .. neighbors: ['license', 'licence', 'author', 'ag', 'under', 'nature', 'switzerland', 'editor', 'applicable', 'ltd', 'germany', 'proportions', 'permitted', 'curriculum', 'correction', 'adapting', 'complement', 'publishing', 'issued', 'democratic']
+word: under .. neighbors: ['exclusive', 'license', 'licence', 'ag', 'nature', 'editor', 'permitted', 'switzerland', 'author', 'applicable', 'ltd', 'proportions', 'operating', 'curriculum', 'issued', 'germany', 'correction', 'holds', 'publishing', 'adapting']
+Topic 16 .. Time: 4 ===> ['out', 'also', 'peptides', 'cognitive', 'studies', 'morphology', 'abilities', 'combined', 'genes', 'non']
+Visualize word embeddings ...
+word: out .. neighbors: ['carried', 'carry', 'done', 'pocket', 'carrying', 'scielo', 'documentary', 'scholar', 'scopus', 'impedance', 'know', 'ten', 'virtually', 'torres', 'google', 'thirty', 'selected', 'pencil', 'concrete', 'tests']
+word: also .. neighbors: ['generalize', 'illustrations', 'lacks', 'noted', 'intraspecific', 'highlight', 'newly', 'equally', 'differentiated', 'garca', 'conceptualization', 'reproduction', 'periodicals', 'disproportionately', 'spectrophotometry', 'unrestricted', 'mdpi', 'springer', 'neuropsychological', 'http']
+word: peptides .. neighbors: ['peptide', 'residues', 'synthetized', 'docking', 'aureus', 'albicans', 'amino', 'terminal', 'frog', 'conserved', 'chemically', 'staphylococcus', 'computational', 'spectrometry', 'bioactive', 'inhibitors', 'innate', 'extracts', 'nh', 'antifungal']
+word: cognitive .. neighbors: ['abilities', 'flexibility', 'deficit', 'affective', 'conscious', 'skills', 'memory', 'stimulation', 'suffers', 'behavioral', 'supervision', 'cognition', 'games', 'rehabilitation', 'frontal', 'intellectual', 'mild', 'personality', 'feelings', 'regulate']
+word: studies .. neighbors: ['topic', 'interventions', 'scholar', 'pubmed', 'ep', 'journals', 'scielo', 'prisma', 'investigations', 'scopus', 'pharmacological', 'thirteen', 'sixteen', 'previous', 'keywords', 'portuguese', 'developments', 'pathways', 'documents', 'manual']
+word: morphology .. neighbors: ['scanning', 'osteology', 'granular', 'morphological', 'coloration', 'synthetized', 'morphometric', 'tem', 'latitudinal', 'congeners', 'cytochrome', 'fcnts', 'interspecific', 'glassy', 'electron', 'nanotubes', 'bat', 'morphometrics', 'formed', 'nov']
+word: abilities .. neighbors: ['iplus', 'cognitive', 'clinician', 'proposals', 'frontal', 'motivate', 'deficit', 'ease', 'flexibility', 'games', 'skills', 'suffers', 'comprehension', 'supervision', 'innovations', 'intellectual', 'reasoning', 'stimulate', 'rehabilitation', 'usability']
+word: combined .. neighbors: ['lacks', 'slow', 'phylogenomic', 'combine', 'insertion', 'reductions', 'ion', 'longitudinal', 'multidimensional', 'conceptualization', 'cndor', 'neuropsychological', 'artculo', 'verlag', 'gmbh', 'oxford', 'elsevier', 'bmj', 'pte', 'section']
+word: genes .. neighbors: ['conserved', 'recombination', 'chromosome', 'rrna', 'gene', 'sequenced', 'relatedness', 'virulence', 'genome', 'invasion', 'clock', 'cytochrome', 'nuclear', 'isolate', 'cytb', 'isolates', 'coi', 'loci', 'exon', 'polymorphism']
+word: non .. neighbors: ['probabilistic', 'mixed', 'sampling', 'native', 'quantitative', 'proportional', 'random', 'convenience', 'coordinates', 'breeding', 'invasive', 'disorders', 'reflections', 'counterparts', 'consistently', 'urine', 'particular', 'scope', 'transversal', 'attribution']
+Topic 17 .. Time: 0 ===> ['active', 'allow', 'understand', 'multi', 'device', 'increasingly', 'preventive', 'adoption', 'organizational', 'through']
+Visualize word embeddings ...
+word: active .. neighbors: ['mobility', 'fidelity', 'ingredients', 'promoting', 'towards', 'school', 'radicals', 'amino', 'sedentary', 'hydroxyl', 'estimating', 'physically', 'peptide', 'methodologies', 'pivotal', 'video', 'oral', 'iterative', 'motivate', 'driver']
+word: allow .. neighbors: ['regulate', 'feel', 'comprehend', 'conscious', 'tends', 'proposals', 'affective', 'interfaces', 'ultimately', 'incorporating', 'properly', 'prioritizing', 'flexibility', 'helps', 'personalized', 'codes', 'consumer', 'creating', 'perceive', 'will']
+word: understand .. neighbors: ['operate', 'helps', 'safeguard', 'compares', 'converge', 'comprehend', 'fill', 'consumer', 'peoples', 'underlying', 'intends', 'understanding', 'instituto', 'conserve', 'realities', 'better', 'continued', 'defense', 'contributing', 'contexts']
+word: multi .. neighbors: ['rasmussen', 'alignment', 'thorough', 'confirmatory', 'markov', 'modelling', 'weighted', 'triangulation', 'cluster', 'poisson', 'bayesian', 'scalar', 'stochastic', 'fixed', 'sequential', 'visualization', 'locus', 'kinetics', 'specified', 'estimation']
+word: device .. neighbors: ['movements', 'acting', 'visualization', 'frontal', 'sensory', 'tend', 'combines', 'voice', 'iterative', 'passive', 'computers', 'user', 'module', 'format', 'interactive', 'interviewed', 'deployed', 'graphic', 'interface', 'app']
+word: increasingly .. neighbors: ['becoming', 'poses', 'universal', 'landscapes', 'nowadays', 'ubiquitous', 'constantly', 'occupy', 'often', 'occupies', 'nonetheless', 'accessible', 'become', 'threat', 'holistic', 'thought', 'socially', 'extreme', 'emphasize', 'aspect']
+word: preventive .. neighbors: ['depressive', 'mediating', 'anxiety', 'binomial', 'rmsea', 'srmr', 'cfi', 'adoption', 'tli', 'extremely', 'belief', 'covid', 'distancing', 'unidimensional', 'fear', 'feelings', 'insomnia', 'distress', 'behaviors', 'mood']
+word: adoption .. neighbors: ['preventive', 'disparity', 'governance', 'distancing', 'privacy', 'weaknesses', 'empowerment', 'acts', 'trust', 'highlighted', 'driving', 'ethical', 'transparency', 'icts', 'brought', 'participation', 'administrative', 'poses', 'government', 'frameworks']
+word: organizational .. neighbors: ['satisfaction', 'job', 'mediating', 'climate', 'feelings', 'measuring', 'leadership', 'planned', 'organizations', 'perceptions', 'individualistic', 'shortcomings', 'forces', 'positively', 'originality', 'strongest', 'norms', 'explains', 'answer', 'discipline']
+word: through .. neighbors: ['device', 'applied', 'induced', 'civil', 'iterative', 'question', 'simulation', 'built', 'combines', 'inquiry', 'criminal', 'visualization', 'mechanism', 'executed', 'creative', 'accomplish', 'integrates', 'participation', 'interactive', 'logical']
+Topic 17 .. Time: 2 ===> ['industrial', 'wastewater', 'technique', 'treatment', 'urban', 'cost', 'consumption', 'among', 'using', 'applied']
+Visualize word embeddings ...
+word: industrial .. neighbors: ['things', 'effluents', 'manufacturing', 'wastewater', 'pollutants', 'publishers', 'computers', 'pencil', 'agricultural', 'transportation', 'purposes', 'economy', 'pollution', 'industries', 'goods', 'fundamentals', 'electricity', 'clean', 'agriculture', 'impedance']
+word: wastewater .. neighbors: ['treatment', 'cod', 'pec', 'pollutants', 'fundamentals', 'efficiencies', 'effluents', 'mineralization', 'industrial', 'turbidity', 'boron', 'densities', 'textile', 'diamond', 'domestic', 'contaminated', 'oxide', 'footprint', 'dyes', 'colorimetric']
+word: technique .. neighbors: ['prototype', 'interview', 'creates', 'select', 'matlab', 'saturation', 'crisp', 'sequential', 'colaizzi', 'scheme', 'rasmussen', 'consists', 'matrices', 'metric', 'executed', 'procedure', 'ion', 'chosen', 'participant', 'hybrid']
+word: treatment .. neighbors: ['wastewater', 'pharmacological', 'treating', 'adherence', 'effluents', 'treated', 'mellitus', 'cod', 'neurological', 'treatments', 'clinician', 'fundamentals', 'therapy', 'deficiencies', 'filtration', 'pharmacology', 'prompt', 'option', 'assays', 'outpatient']
+word: urban .. neighbors: ['urbanization', 'street', 'empowerment', 'district', 'impacting', 'ibarra', 'architectural', 'land', 'metropolitan', 'prospective', 'profit', 'spaces', 'residents', 'contextual', 'city', 'rural', 'households', 'guayas', 'farms', 'river']
+word: cost .. neighbors: ['optimized', 'illness', 'usd', 'costs', 'transportation', 'car', 'accounted', 'benefits', 'quick', 'publishers', 'operating', 'footprint', 'calculating', 'medication', 'limitations', 'supply', 'electricity', 'amount', 'flexible', 'safe']
+word: consumption .. neighbors: ['alcohol', 'drinking', 'intake', 'harmful', 'mediation', 'week', 'consumers', 'attitudes', 'substance', 'heavy', 'meter', 'tli', 'explanatory', 'cadmium', 'adolescent', 'electricity', 'electrical', 'consuming', 'eating', 'sold']
+word: among .. neighbors: ['others', 'differed', 'similarities', 'deterioration', 'converge', 'postgraduate', 'sympatric', 'structuring', 'driver', 'comprised', 'mediating', 'fewer', 'predominated', 'personality', 'allopatric', 'online', 'behalf', 'section', 'bolaos', 'reproduction']
+word: using .. neighbors: ['employing', 'fitted', 'excel', 'weighted', 'multivariate', 'bivariate', 'bayesian', 'calculate', 'applying', 'python', 'morphometrics', 'markov', 'stratified', 'crisp', 'processed', 'parallel', 'yields', 'performed', 'equipped', 'colorimetric']
+word: applied .. neighbors: ['crisp', 'ended', 'likert', 'agile', 'collect', 'select', 'scrum', 'colaizzi', 'processed', 'interview', 'whom', 'complemented', 'instrument', 'scielo', 'answers', 'structured', 'executed', 'spss', 'instruments', 'python']
+Topic 17 .. Time: 4 ===> ['body', 'initial', 'province', 'political', 'internal', 'thereby', 'calculated', 'previously', 'male', 'female']
+Visualize word embeddings ...
+word: body .. neighbors: ['size', 'climates', 'substrate', 'temperatures', 'drive', 'head', 'drivers', 'sizes', 'fluid', 'tail', 'diurnal', 'precipitation', 'air', 'warm', 'lizards', 'lacking', 'snakes', 'seasonality', 'lesions', 'distributions']
+word: initial .. neighbors: ['calibration', 'robustness', 'semester', 'nearly', 'reviews', 'yielded', 'controlled', 'room', 'domain', 'reasoning', 'trans', 'clinician', 'triangulation', 'finite', 'curricula', 'engine', 'details', 'instruments', 'evaluation', 'coefficients']
+word: province .. neighbors: ['carchi', 'morona', 'loja', 'guayas', 'canton', 'esmeraldas', 'pichincha', 'slope', 'imbabura', 'santo', 'tungurahua', 'domingo', 'competitiveness', 'oro', 'chimborazo', 'cotopaxi', 'located', 'northwestern', 'provinces', 'collecting']
+word: political .. neighbors: ['discourse', 'governance', 'crime', 'interests', 'instability', 'politics', 'criminal', 'democratic', 'norms', 'peoples', 'francis', 'debate', 'tv', 'reflection', 'territory', 'transformations', 'empowerment', 'legislation', 'legal', 'artistic']
+word: internal .. neighbors: ['consistency', 'cronbach', 'reliability', 'convergence', 'unidimensional', 'adequate', 'convergent', 'confirmatory', 'irt', 'alpha', 'cfi', 'tli', 'factorial', 'normative', 'whom', 'validity', 'medicine', 'equivalence', 'difficulty', 'cognition']
+word: thereby .. neighbors: ['pace', 'icts', 'classroom', 'incorporating', 'competencies', 'kinetic', 'affective', 'desirable', 'relating', 'conscious', 'engaging', 'possibilities', 'particle', 'flexibility', 'committed', 'motivation', 'grow', 'enhancing', 'modify', 'skills']
+word: calculated .. neighbors: ['poisson', 'fitted', 'chi', 'bivariate', 'standardized', 'weighted', 'excel', 'intervals', 'census', 'annual', 'adjusting', 'dispersion', 'poorest', 'pearson', 'logistic', 'stratified', 'estimated', 'microscopy', 'usd', 'consolidated']
+word: previously .. neighbors: ['overlooked', 'unaffected', 'described', 'illustrations', 'underestimated', 'recently', 'broadly', 'sets', 'mainland', 'illustrated', 'generalize', 'plus', 'unnamed', 'remained', 'africa', 'lastly', 'genomes', 'complexes', 'extinct', 'twice']
+word: male .. neighbors: ['female', 'predominated', 'old', 'mage', 'transverse', 'females', 'nov', 'neck', 'responded', 'sexes', 'aged', 'centres', 'whom', 'consisted', 'sd', 'gray', 'sex', 'coloration', 'attended', 'captured']
+word: female .. neighbors: ['male', 'mage', 'old', 'predominated', 'sd', 'females', 'whom', 'centres', 'aged', 'mosquitoes', 'transverse', 'gray', 'attended', 'sex', 'responded', 'nov', 'flowers', 'careers', 'moderately', 'predominance']
+Topic 18 .. Time: 0 ===> ['mathematics', 'inclusion', 'controls', 'variation', 'cm', 'disabilities', 'technologies', 'variables', 'structured', 'stimulation']
+Visualize word embeddings ...
+word: mathematics .. neighbors: ['learning', 'taught', 'motivation', 'discipline', 'novelty', 'motivate', 'meaningful', 'augmented', 'puce', 'favor', 'teaching', 'comprehension', 'games', 'teacher', 'classroom', 'pencil', 'proposals', 'interested', 'schooling', 'disciplines']
+word: inclusion .. neighbors: ['exclusion', 'met', 'criteria', 'scielo', 'articles', 'ease', 'prisma', 'ended', 'documents', 'iplus', 'papers', 'scholar', 'pubmed', 'journals', 'codes', 'scopus', 'contributions', 'manual', 'labor', 'complemented']
+word: controls .. neighbors: ['follow', 'intestinal', 'neither', 'greatest', 'adjusting', 'consistently', 'died', 'deficiencies', 'integrity', 'month', 'pond', 'nymphs', 'statistically', 'regular', 'leaving', 'modifying', 'getting', 'none', 'unfortunately', 'count']
+word: variation .. neighbors: ['explaining', 'intraspecific', 'ctmax', 'turnover', 'drivers', 'climatic', 'biogeographical', 'gradients', 'unclear', 'assemblages', 'assembly', 'trait', 'subset', 'structuring', 'temperate', 'interspecific', 'latitudinal', 'differ', 'richness', 'elevation']
+word: cm .. neighbors: ['min', 'discoloration', 'diameter', 'ma', 'anode', 'densities', 'mm', 'bare', 'height', 'mineralization', 'percentages', 'turbidity', 'month', 'fibers', 'nh', 'tio', 'ratios', 'blue', 'reproducibility', 'cubic']
+word: disabilities .. neighbors: ['intellectual', 'persons', 'iplus', 'wcag', 'games', 'people', 'usability', 'labor', 'personalized', 'users', 'motivate', 'inclusive', 'accessibility', 'foundation', 'principle', 'ease', 'par', 'universal', 'fostering', 'serious']
+word: technologies .. neighbors: ['ict', 'cybersecurity', 'brought', 'personalized', 'frameworks', 'enrich', 'enterprises', 'disciplines', 'deployed', 'iot', 'telemedicine', 'transparency', 'smart', 'icts', 'communication', 'societal', 'maximize', 'encouraging', 'strengthened', 'advancements']
+word: variables .. neighbors: ['categorical', 'exact', 'pearson', 'chi', 'latent', 'bivariate', 'square', 'predictor', 'logistic', 'adjusting', 'independent', 'socioeconomic', 'anxiety', 'regression', 'poisson', 'mediating', 'indices', 'differed', 'anova', 'calculate']
+word: structured .. neighbors: ['interview', 'colaizzi', 'complemented', 'collect', 'likert', 'semi', 'agile', 'stratified', 'probabilistic', 'interviewed', 'convenience', 'interviews', 'integrates', 'crisp', 'whom', 'archives', 'ended', 'engine', 'scrum', 'saturation']
+word: stimulation .. neighbors: ['stimulate', 'conscious', 'deficit', 'rehabilitation', 'supervision', 'reproducibility', 'reasoning', 'motor', 'flexibility', 'clinician', 'memory', 'executive', 'favor', 'motivation', 'systematic', 'cognitive', 'comprehension', 'solve', 'games', 'music']
+Topic 18 .. Time: 2 ===> ['medium', 'habits', 'richness', 'exploratory', 'exclusive', 'goal', 'regulation', 'urban', 'prey', 'major']
+Visualize word embeddings ...
+word: medium .. neighbors: ['sized', 'original', 'enterprises', 'any', 'fluid', 'provided', 'license', 'businesses', 'rodents', 'fashion', 'cortez', 'assays', 'simulated', 'viability', 'pointed', 'vivas', 'aqueous', 'acids', 'head', 'properly']
+word: habits .. neighbors: ['eating', 'diurnal', 'nocturnal', 'lockdown', 'diet', 'vegetable', 'intraspecific', 'income', 'households', 'diets', 'changed', 'fruit', 'routines', 'leave', 'climates', 'cruz', 'responded', 'own', 'night', 'gain']
+word: richness .. neighbors: ['seasonality', 'explaining', 'consistently', 'basal', 'abundance', 'speciose', 'occupancy', 'abundances', 'beta', 'terrestrial', 'precipitation', 'anurans', 'mammals', 'mammal', 'plot', 'heterogeneity', 'drivers', 'diversity', 'abiotic', 'reptiles']
+word: exploratory .. neighbors: ['confirmatory', 'correlational', 'descriptive', 'unidimensional', 'tli', 'prospective', 'adolescent', 'bivariate', 'alignment', 'sequential', 'cultures', 'cronbach', 'quantitative', 'probabilistic', 'srmr', 'instrumental', 'rmsea', 'cfi', 'individualistic', 'sectional']
+word: exclusive .. neighbors: ['license', 'licence', 'author', 'ag', 'under', 'nature', 'switzerland', 'editor', 'applicable', 'ltd', 'germany', 'proportions', 'permitted', 'curriculum', 'correction', 'adapting', 'complement', 'publishing', 'issued', 'democratic']
+word: goal .. neighbors: ['achieve', 'motivate', 'track', 'handling', 'curriculum', 'accomplish', 'routines', 'asked', 'improves', 'thinking', 'fill', 'flexibility', 'integrity', 'app', 'stimulate', 'develops', 'avoid', 'continuity', 'vera', 'italy']
+word: regulation .. neighbors: ['conscious', 'emotional', 'difficulties', 'cognition', 'emotion', 'flexibility', 'emotions', 'establishes', 'verbal', 'supervision', 'predictor', 'unidimensional', 'explanatory', 'regulate', 'explains', 'factorial', 'equivalence', 'adjustment', 'affective', 'solving']
+word: urban .. neighbors: ['urbanization', 'street', 'empowerment', 'district', 'impacting', 'ibarra', 'architectural', 'land', 'metropolitan', 'prospective', 'profit', 'spaces', 'residents', 'contextual', 'city', 'rural', 'households', 'guayas', 'farms', 'river']
+word: prey .. neighbors: ['ant', 'ants', 'larvae', 'predation', 'items', 'rainforest', 'predators', 'snake', 'snakes', 'diet', 'abundance', 'preferences', 'reptiles', 'anuran', 'lizards', 'latitudinal', 'presumably', 'montane', 'ctmax', 'documenting']
+word: major .. neighbors: ['clades', 'miocene', 'diverged', 'spanning', 'threats', 'widespread', 'continues', 'subfamilies', 'largely', 'million', 'impacted', 'challenge', 'dispersals', 'goal', 'spatio', 'pose', 'rainforest', 'declines', 'south', 'zoonotic']
+Topic 18 .. Time: 4 ===> ['comparative', 'spss', 'available', 'family', 'convenience', 'crisis', 'sd', 'data', 'history', 'no']
+Visualize word embeddings ...
+word: comparative .. neighbors: ['employs', 'categorical', 'reflection', 'quantitative', 'morphometrics', 'correlational', 'inquiry', 'establishes', 'descriptive', 'perform', 'clustering', 'qualitative', 'datasets', 'exact', 'utilizing', 'domains', 'applies', 'journals', 'retrospective', 'approximation']
+word: spss .. neighbors: ['excel', 'semester', 'bivariate', 'administered', 'chi', 'colaizzi', 'pearson', 'september', 'likert', 'july', 'february', 'scielo', 'ended', 'registration', 'anova', 'crisp', 'mood', 'correlational', 'august', 'approved']
+word: available .. neighbors: ['no', 'timely', 'portuguese', 'official', 'discharge', 'freely', 'deficient', 'material', 'unusual', 'permissions', 'permitted', 'peer', 'unfortunately', 'update', 'suspected', 'campaigns', 'nc', 'gaps', 'needed', 'call']
+word: family .. neighbors: ['functioning', 'functionality', 'belong', 'moderately', 'placement', 'drawn', 'deterioration', 'subfamilies', 'independently', 'members', 'abundant', 'predominantly', 'genus', 'member', 'prevalent', 'dysfunction', 'postgraduate', 'medicas', 'coexistence', 'infect']
+word: convenience .. neighbors: ['probabilistic', 'participated', 'uruguay', 'paraguay', 'saturation', 'colaizzi', 'collect', 'interview', 'sampling', 'interviews', 'participant', 'likert', 'stratified', 'salvador', 'crisp', 'interviewed', 'correlational', 'guatemala', 'scielo', 'postgraduate']
+word: crisis .. neighbors: ['everything', 'began', 'exception', 'declared', 'emerge', 'peoples', 'francis', 'poses', 'god', 'frontier', 'seek', 'funding', 'distancing', 'extraordinary', 'citizen', 'facing', 'lockdown', 'sphere', 'modality', 'extinction']
+word: sd .. neighbors: ['mage', 'aged', 'old', 'participated', 'ambato', 'hundred', 'whom', 'careers', 'confirmatory', 'ages', 'years', 'female', 'responded', 'institution', 'answers', 'unidimensional', 'factorial', 'men', 'girls', 'organized']
+word: data .. neighbors: ['collection', 'manner', 'crisp', 'trained', 'nationwide', 'bayesian', 'registration', 'database', 'statistics', 'national', 'gathered', 'stratified', 'algorithm', 'peer', 'dataset', 'standardized', 'markov', 'reptile', 'set', 'architectures']
+word: history .. neighbors: ['museum', 'structuring', 'spanning', 'spatio', 'rica', 'collections', 'costa', 'orders', 'delimited', 'unexpected', 'ancient', 'evolutionary', 'mtdna', 'phylogenomic', 'specimen', 'breeding', 'biogeographic', 'dispersals', 'divergence', 'natural']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+Topic 19 .. Time: 0 ===> ['objects', 'root', 'multi', 'offered', 'statistical', 'maps', 'across', 'do', 'available', 'no']
+Visualize word embeddings ...
+word: objects .. neighbors: ['virtual', 'nowadays', 'photographs', 'voice', 'computers', 'acm', 'pencil', 'refers', 'intelligent', 'interface', 'adapting', 'psychology', 'immersed', 'everything', 'divide', 'answers', 'interested', 'teacher', 'clinician', 'get']
+word: root .. neighbors: ['square', 'ng', 'seedlings', 'df', 'particle', 'tli', 'cfi', 'parallel', 'proportional', 'srmr', 'complexes', 'personality', 'approximation', 'rmsea', 'gallic', 'employs', 'ratios', 'glucose', 'reproducibility', 'anova']
+word: multi .. neighbors: ['rasmussen', 'alignment', 'thorough', 'confirmatory', 'markov', 'modelling', 'weighted', 'triangulation', 'cluster', 'poisson', 'bayesian', 'scalar', 'stochastic', 'fixed', 'sequential', 'visualization', 'locus', 'kinetics', 'specified', 'estimation']
+word: offered .. neighbors: ['save', 'offline', 'properly', 'everything', 'reasons', 'customer', 'feel', 'getting', 'programming', 'answer', 'keep', 'interested', 'engineers', 'governments', 'platforms', 'clinician', 'inclusive', 'laws', 'adapting', 'intended']
+word: statistical .. neighbors: ['spss', 'pearson', 'chi', 'sustained', 'anova', 'bivariate', 'categorical', 'mood', 'attributes', 'calculate', 'program', 'solved', 'analyses', 'square', 'fitted', 'comments', 'cox', 'proportional', 'excel', 'underwent']
+word: maps .. neighbors: ['iucn', 'format', 'assessments', 'illustrations', 'map', 'distributions', 'geographic', 'synonyms', 'freely', 'rarely', 'list', 'trap', 'pas', 'website', 'concordance', 'taxonomically', 'mtdna', 'compiled', 'expert', 'extension']
+word: across .. neighbors: ['rainforests', 'latitudinal', 'unclear', 'tropics', 'climates', 'gradients', 'continents', 'anurans', 'temperate', 'globally', 'biomes', 'biogeographical', 'explaining', 'hypothesized', 'assemblages', 'biotic', 'predation', 'subset', 'holds', 'africa']
+word: do .. neighbors: ['not', 'jobs', 'does', 'com', 'align', 'require', 'rejected', 'comply', 'deployed', 'learn', 'sociedade', 'save', 'completely', 'themselves', 'nocturnal', 'necessarily', 'iot', 'own', 'safe', 'simon']
+word: available .. neighbors: ['no', 'timely', 'portuguese', 'official', 'discharge', 'freely', 'deficient', 'material', 'unusual', 'permissions', 'permitted', 'peer', 'unfortunately', 'update', 'suspected', 'campaigns', 'nc', 'gaps', 'needed', 'call']
+word: no .. neighbors: ['available', 'permitted', 'da', 'na', 'com', 'predictor', 'permissions', 'nc', 'action', 'there', 'rejection', 'suspected', 'sufficient', 'nor', 'do', 'taylor', 'restriction', 'mellitus', 'exception', 'hospitalization']
+Topic 19 .. Time: 2 ===> ['median', 'maps', 'presented', 'pr', 'spanish', 'cronbach', 'source', 'validity', 'adolescents', 'error']
+Visualize word embeddings ...
+word: median .. neighbors: ['admissions', 'mood', 'july', 'girls', 'chi', 'september', 'february', 'poorest', 'reductions', 'adjusting', 'predominated', 'administered', 'score', 'poisson', 'square', 'pearson', 'stay', 'females', 'weeks', 'spss']
+word: maps .. neighbors: ['iucn', 'format', 'assessments', 'illustrations', 'map', 'distributions', 'geographic', 'synonyms', 'freely', 'rarely', 'list', 'trap', 'pas', 'website', 'concordance', 'taxonomically', 'mtdna', 'compiled', 'expert', 'extension']
+word: presented .. neighbors: ['formula', 'tables', 'extensions', 'interesting', 'simpson', 'graphs', 'yields', 'finite', 'generalized', 'topology', 'specified', 'completed', 'zero', 'valued', 'auxiliary', 'anatomy', 'differentiable', 'details', 'lowest', 'symmetry']
+word: pr .. neighbors: ['ci', 'money', 'girls', 'never', 'malnutrition', 'receiving', 'adjusting', 'birth', 'maternal', 'rr', 'adolescent', 'caregivers', 'odds', 'protective', 'height', 'younger', 'fewer', 'households', 'usd', 'providers']
+word: spanish .. neighbors: ['portuguese', 'drama', 'speaking', 'libertarian', 'language', 'english', 'usa', 'dramatic', 'version', 'correction', 'typical', 'tv', 'inquiry', 'equivalence', 'psychometric', 'scholar', 'word', 'secondly', 'corpus', 'salvador']
+word: cronbach .. neighbors: ['reliability', 'tli', 'alpha', 'cfi', 'rmsea', 'srmr', 'adjustment', 'unidimensional', 'confirmatory', 'metric', 'scalar', 'percent', 'consistency', 'validity', 'alignment', 'indices', 'convergent', 'equivalence', 'acceptable', 'df']
+word: source .. neighbors: ['option', 'original', 'acids', 'sources', 'carotenoids', 'nut', 'any', 'nutrient', 'fossil', 'publication', 'complexes', 'harnessing', 'provided', 'carotenoid', 'medium', 'renewable', 'footprint', 'sylvatic', 'seeds', 'triatomines']
+word: validity .. neighbors: ['convergent', 'reliability', 'cronbach', 'equivalence', 'cfi', 'rmsea', 'tli', 'srmr', 'unidimensional', 'construct', 'factorial', 'consistency', 'instrumental', 'psychometric', 'scalar', 'versions', 'adjustment', 'irt', 'latent', 'confirmatory']
+word: adolescents .. neighbors: ['psychosocial', 'alcohol', 'abuse', 'explanatory', 'correlational', 'psychological', 'adolescent', 'anxiety', 'depression', 'confinement', 'traumatic', 'strongest', 'difficulties', 'suffers', 'underwent', 'questionnaires', 'tendency', 'mage', 'violence', 'maternal']
+word: error .. neighbors: ['metric', 'srmr', 'cfi', 'rmsea', 'versions', 'tli', 'square', 'ostrowski', 'fit', 'understandable', 'impulse', 'employs', 'absolute', 'convergent', 'vivas', 'fractional', 'exact', 'weighted', 'cortez', 'integrals']
+Topic 19 .. Time: 4 ===> ['american', 'term', 'informa', 'union', 'global', 'trading', 'emergency', 'uk', 'crisis', 'indigenous']
+Visualize word embeddings ...
+word: american .. neighbors: ['latin', 'caribbean', 'america', 'guatemala', 'south', 'mexico', 'argentina', 'drama', 'paraguay', 'tv', 'nations', 'salvador', 'north', 'mentioned', 'cuba', 'uruguay', 'speaking', 'formal', 'caycho', 'member']
+word: term .. neighbors: ['long', 'short', 'net', 'combine', 'programmes', 'commit', 'plot', 'summarize', 'establishes', 'strict', 'cabrera', 'safeguard', 'sets', 'threats', 'shifting', 'stressors', 'trap', 'adherence', 'commitment', 'jara']
+word: informa .. neighbors: ['trading', 'uk', 'peoples', 'francis', 'john', 'published', 'org', 'joint', 'publishing', 'crime', 'press', 'limited', 'programmes', 'specialists', 'meeting', 'british', 'campaigns', 'cc', 'licence', 'attempts']
+word: union .. neighbors: ['org', 'correction', 'germany', 'european', 'international', 'rafael', 'francisco', 'journal', 'barcelona', 'lda', 'tv', 'calculating', 'iucn', 'revista', 'british', 'independence', 'assessments', 'publishers', 'magnolia', 'mentioned']
+word: global .. neighbors: ['drivers', 'declines', 'warming', 'location', 'gaps', 'biogeography', 'unclear', 'alter', 'burden', 'pas', 'poses', 'alterations', 'extinction', 'biomes', 'severity', 'tackle', 'globally', 'sizes', 'crisis', 'ecology']
+word: trading .. neighbors: ['informa', 'uk', 'peoples', 'francis', 'org', 'programmes', 'joint', 'crime', 'limited', 'published', 'john', 'specialists', 'attempts', 'publishing', 'meeting', 'british', 'press', 'complemented', 'df', 'cc']
+word: emergency .. neighbors: ['admitted', 'suffering', 'confinement', 'outpatient', 'staff', 'exception', 'profession', 'modality', 'doctors', 'attended', 'ministry', 'este', 'he', 'immediate', 'nursing', 'god', 'professionals', 'servicio', 'look', 'pediatric']
+word: uk .. neighbors: ['informa', 'trading', 'peoples', 'joint', 'published', 'org', 'john', 'publishing', 'programmes', 'francis', 'crime', 'meeting', 'cc', 'press', 'british', 'limited', 'specialists', 'keywords', 'complemented', 'portuguese']
+word: crisis .. neighbors: ['everything', 'began', 'exception', 'declared', 'emerge', 'peoples', 'francis', 'poses', 'god', 'frontier', 'seek', 'funding', 'distancing', 'extraordinary', 'citizen', 'facing', 'lockdown', 'sphere', 'modality', 'extinction']
+word: indigenous .. neighbors: ['kichwa', 'peoples', 'referred', 'ethnic', 'coexist', 'heads', 'workshops', 'compares', 'languages', 'drama', 'ethnicity', 'popular', 'intercultural', 'speaking', 'chimborazo', 'ecuadorians', 'empowerment', 'justice', 'ontological', 'societies']

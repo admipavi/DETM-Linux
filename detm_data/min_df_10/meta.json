@@ -1,0 +1,28 @@
+{
+  "n_docs": 1731,
+  "vocab": 2507,
+  "train_docs": 1385,
+  "valid_docs": 173,
+  "test_docs": 173,
+  "val_ratio": 0.1,
+  "test_ratio": 0.1,
+  "years_min": 2020,
+  "years_max": 2024,
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "dtm_index_base": 0,
+  "allowed_pos": [
+    "ADJ",
+    "NOUN"
+  ],
+  "drop_ents": [
+    "FAC",
+    "ORG",
+    "PERSON"
+  ]
+}

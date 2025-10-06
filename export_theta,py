@@ -1,0 +1,44 @@
+# scripts/export_theta.py
+import pickle, numpy as np, torch, data, os, csv, scipy.io as sio
+from detm import DETM
+
+DEVICE="cuda" if torch.cuda.is_available() else "cpu"
+DATA="detm_data/min_df_10"
+CKPT=os.environ["CKPT"]       # usa CKPT=$BEST
+vocab, train, valid, test = data.get_data(DATA, temporal=True)
+num_times = int(np.max(np.concatenate([train['times'],valid['times'],test['times']]))+1)
+
+# reconstruye rnn_inp del split train (sirve para eta)
+train_rnn = data.get_rnn_input(train['tokens'], train['counts'], train['times'],
+                               num_times, len(vocab), len(train['tokens']))
+
+# carga modelo
+import torch
+model = torch.load(CKPT, map_location=DEVICE).to(DEVICE).eval()
+
+def theta_for_split(tokens, counts, times, rnn_inp):
+    idxs = torch.split(torch.arange(len(tokens)), 512)
+    all_rows=[]
+    with torch.no_grad():
+        # eta (T,K)
+        eta,_ = model.get_eta(torch.from_numpy(rnn_inp).float().to(DEVICE))
+        for ind in idxs:
+            bows,tb = data.get_batch(tokens, counts, ind, len(vocab), model.emsize,
+                                     temporal=True, times=times)
+            sums = bows.sum(1, keepdim=True)+1e-12
+            norm = bows/sums
+            th,_ = model.get_theta(eta, norm.to(DEVICE), tb.to(DEVICE))
+            for i,(t,vec) in enumerate(zip(tb.cpu().numpy().tolist(), th.cpu().numpy())):
+                top = int(np.argmax(vec)); prob=float(np.max(vec))
+                all_rows.append((int(ind[i]), t, top, prob))
+    return all_rows
+
+rows=[]
+rows += theta_for_split(train['tokens'], train['counts'], train['times'], train_rnn)
+# (opcional) añade valid/test del mismo modo
+
+os.makedirs("experiments", exist_ok=True)
+with open("experiments/theta_summary.csv","w",newline="",encoding="utf-8") as f:
+    w=csv.writer(f); w.writerow(["doc_id","time","top_topic","top_prob"])
+    w.writerows(rows)
+print("✓ guardado experiments/theta_summary.csv (para graficar prevalencia)")

@@ -1,0 +1,13 @@
+detm_env/
+__pycache__/
+*.py[cod]
+results/
+experiments/
+sweep_*/
+*.npy
+*.npz
+*.mat
+*.dat
+*.pkl
+.env
+.venv/
